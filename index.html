@@ -1,0 +1,3272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<title>♥</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Multi-weight / variable Noto Sans families (only Google Fonts requests allowed) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@600&family=Noto+Sans+Adlam:wght@600&family=Noto+Sans+Arabic:wght@600&family=Noto+Sans+Armenian:wght@600&family=Noto+Sans+Bengali:wght@600&family=Noto+Sans+Canadian+Aboriginal:wght@600&family=Noto+Sans+Cherokee:wght@600&family=Noto+Sans+Devanagari:wght@600&family=Noto+Sans+Ethiopic:wght@600&family=Noto+Sans+Georgian:wght@600&family=Noto+Sans+Gujarati:wght@600&family=Noto+Sans+Gurmukhi:wght@600&family=Noto+Sans+Hebrew:wght@600&family=Noto+Sans+JP:wght@600&family=Noto+Sans+Javanese:wght@600&family=Noto+Sans+KR:wght@600&family=Noto+Sans+Kannada:wght@600&family=Noto+Sans+Khmer:wght@600&family=Noto+Sans+Lao:wght@600&family=Noto+Sans+Malayalam:wght@600&family=Noto+Sans+Meetei+Mayek:wght@600&family=Noto+Sans+Myanmar:wght@600&family=Noto+Sans+Ol+Chiki:wght@600&family=Noto+Sans+Oriya:wght@600&family=Noto+Sans+SC:wght@600&family=Noto+Sans+Sinhala:wght@600&family=Noto+Sans+Sundanese:wght@600&family=Noto+Sans+Syriac:wght@600&family=Noto+Sans+TC:wght@600&family=Noto+Sans+Tamil:wght@600&family=Noto+Sans+Telugu:wght@600&family=Noto+Sans+Thaana:wght@600&family=Noto+Sans+Thai:wght@600&family=Noto+Serif+Tibetan:wght@600&display=swap">
+<!-- Single-weight Noto Sans families (separate link so weight queries never trigger 400 errors) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+NKo&family=Noto+Sans+Tifinagh&display=swap">
+<!-- Editorial luxury serif display fonts for heroes, incoming 3D wave, and hover labels -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Noto+Serif:ital,wght@0,600;1,600&family=Noto+Serif+Armenian:wght@600&family=Noto+Serif+Bengali:wght@600&family=Noto+Serif+Devanagari:wght@600&family=Noto+Serif+Ethiopic:wght@600&family=Noto+Serif+Georgian:wght@600&family=Noto+Serif+Gujarati:wght@600&family=Noto+Serif+Gurmukhi:wght@600&family=Noto+Serif+Hebrew:wght@600&family=Noto+Serif+JP:wght@600&family=Noto+Serif+KR:wght@600&family=Noto+Serif+Kannada:wght@600&family=Noto+Serif+Khmer:wght@600&family=Noto+Serif+Lao:wght@600&family=Noto+Serif+Malayalam:wght@600&family=Noto+Serif+Myanmar:wght@600&family=Noto+Serif+Oriya:wght@600&family=Noto+Serif+SC:wght@600&family=Noto+Serif+Sinhala:wght@600&family=Noto+Serif+TC:wght@600&family=Noto+Serif+Tamil:wght@600&family=Noto+Serif+Telugu:wght@600&family=Noto+Serif+Thai:wght@600&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    background: #000;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent;
+    cursor: default;
+  }
+
+  #cache-canvas {
+    background: #000;
+  }
+
+  /* Quiet GPU-composited breathing warmth once portrait completes (zero CPU cost) */
+  #cache-canvas.breathing {
+    animation: portrait-breathe 5.2s ease-in-out infinite;
+  }
+
+  @keyframes portrait-breathe {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.12); }
+  }
+
+  #overlay-canvas {
+    pointer-events: auto;
+  }
+
+  /* Whisper-soft "I love you" glowing gently beneath her smile after completion */
+  #finale-whisper {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 6;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    font: italic 600 clamp(17px, 3.1vw, 27px)/1 "Cormorant Garamond", "Noto Serif", Georgia, serif;
+    letter-spacing: 0.08em;
+    color: rgba(255, 236, 220, 0.88);
+    text-shadow: 0 0 12px rgba(0, 0, 0, 0.92), 0 0 18px rgba(255, 212, 182, 0.62), 0 0 42px rgba(255, 194, 162, 0.28);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 2.2s ease;
+    will-change: opacity;
+  }
+
+  #finale-whisper.visible {
+    opacity: 1;
+    animation: whisper-pulse 4.4s ease-in-out 2.2s infinite;
+  }
+
+  @keyframes whisper-pulse {
+    0%, 100% { opacity: 0.62; text-shadow: 0 0 12px rgba(0, 0, 0, 0.9), 0 0 14px rgba(255, 210, 180, 0.44), 0 0 32px rgba(255, 190, 158, 0.20); }
+    50%      { opacity: 0.98; text-shadow: 0 0 14px rgba(0, 0, 0, 0.95), 0 0 22px rgba(255, 224, 198, 0.76), 0 0 48px rgba(255, 198, 168, 0.36); }
+  }
+
+  /* Single reusable hover/tap label showing only the language name */
+  #lang-label {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 7px;
+    padding: 4px 12px;
+    font: 600 16px/1.2 "Cormorant Garamond", "Noto Serif", Georgia, serif;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.85);
+    transform-origin: center bottom;
+    transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0ms linear 150ms;
+    will-change: opacity, transform;
+  }
+
+  #lang-label.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0ms linear 0ms;
+  }
+
+  /* Pure black entry screen: only a tiny softly breathing heart */
+  #entry-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    cursor: default;
+    opacity: 1;
+    transition: opacity 320ms ease;
+  }
+
+  #entry-gate.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #entry-heart {
+    font: 400 34px/1 system-ui, "Segoe UI Symbol", sans-serif;
+    color: rgba(255, 255, 255, 0.9);
+    animation: heart-breathe 2.6s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+
+  @keyframes heart-breathe {
+    0%, 100% { opacity: 0.45; transform: scale(0.92); }
+    50%      { opacity: 0.95; transform: scale(1.06); }
+  }
+
+  /* Mobile portrait rotate prompt (shown only on touch devices before starting) */
+  #rotate-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: #000;
+    color: rgba(255, 255, 255, 0.8);
+    font: 400 14px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  #rotate-gate.active {
+    display: flex;
+  }
+
+  #rotate-icon {
+    width: 34px;
+    height: 54px;
+    border: 1.8px solid rgba(255, 255, 255, 0.8);
+    border-radius: 7px;
+    position: relative;
+    animation: phone-tilt 2.2s ease-in-out infinite;
+  }
+
+  #rotate-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1.4px solid rgba(255, 255, 255, 0.65);
+    transform: translateX(-50%);
+  }
+
+  @keyframes phone-tilt {
+    0%, 15%   { transform: rotate(0deg); }
+    55%, 80%  { transform: rotate(-90deg); }
+    100%      { transform: rotate(0deg); }
+  }
+
+  /* Sincere closing note veil (appears ~4.2s after portrait completes) */
+  #note-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px;
+    background: rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: blur(2.5px);
+    backdrop-filter: blur(2.5px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1.6s ease, visibility 0ms linear 1.6s;
+    cursor: default;
+  }
+
+  #note-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 1.6s ease, visibility 0ms linear 0ms;
+  }
+
+  #note-overlay.dismissed {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1.1s ease, visibility 0ms linear 1.1s;
+  }
+
+  .note-wrap {
+    max-width: min(90vw, 680px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.6vh, 22px);
+  }
+
+  .note-line {
+    font: 600 clamp(22px, 3.6vw, 34px)/1.38 "Cormorant Garamond", "Noto Serif", Georgia, serif;
+    letter-spacing: 0.015em;
+    color: rgba(255, 240, 228, 0.94);
+    text-shadow: 0 0 18px rgba(0, 0, 0, 0.9), 0 0 28px rgba(255, 214, 188, 0.34);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .note-line.emphasis {
+    font-style: italic;
+    font-size: clamp(24px, 4.1vw, 38px);
+    color: rgba(255, 246, 238, 0.98);
+    text-shadow: 0 0 18px rgba(0, 0, 0, 0.95), 0 0 32px rgba(255, 220, 194, 0.56);
+    margin-top: clamp(4px, 1vh, 10px);
+  }
+
+  .note-line.shown {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #note-cue {
+    margin-top: clamp(24px, 4.8vh, 42px);
+    font: 400 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.04em;
+    color: rgba(255, 236, 222, 0.5);
+    opacity: 0;
+    transition: opacity 1.3s ease;
+  }
+
+  #note-cue.shown {
+    opacity: 1;
+    animation: cue-breathe 3.6s ease-in-out 1.3s infinite;
+  }
+
+  @keyframes cue-breathe {
+    0%, 100% { opacity: 0.42; }
+    50%      { opacity: 0.78; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #entry-heart, #rotate-icon, #cache-canvas.breathing, #finale-whisper.visible, #note-cue.shown { animation: none; }
+    .note-line { transition: opacity 0.4s ease; transform: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="cache-canvas"></canvas>
+<canvas id="overlay-canvas"></canvas>
+<div id="finale-whisper" aria-hidden="true">I love you</div>
+<div id="lang-label" role="tooltip" aria-hidden="true"></div>
+<div id="note-overlay" aria-hidden="true">
+  <div class="note-wrap">
+    <p class="note-line" id="note-line-1">Every word here is just me missing you.</p>
+    <p class="note-line" id="note-line-2">I'm not asking to fix everything overnight &mdash; just a chance to listen.</p>
+    <p class="note-line emphasis" id="note-line-3">Unblock me whenever you feel ready.</p>
+    <p id="note-cue">Tap anywhere to stay with your portrait</p>
+  </div>
+</div>
+<div id="entry-gate" class="hidden" aria-hidden="true"><span id="entry-heart">♥</span></div>
+<div id="rotate-gate" aria-hidden="true"><div id="rotate-icon"></div><span>Rotate your phone</span></div>
+<audio id="bg-audio" preload="none"></audio>
+
+<!-- Photo & audio payloads (zero CORS issues over file:// or static hosts) -->
+<script src="photo.js"></script>
+<script src="music.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // CONFIG CONSTANTS (tunable)
+  // =========================================================================
+  const ASSEMBLY_SECONDS       = 15.6;  // Matches the 16.08s audio clip start-to-end
+  const LIGHT_MIN              = 0.0;   // Minimum brightness floor (0 keeps natural photo blacks/contrast)
+  const LIGHT_MAX              = 1.0;   // Maximum brightness ceiling (1 keeps natural photo highlights)
+  const CHROMA_BOOST           = 1.0;   // Saturation multiplier (1 = authentic original photo colors)
+  const RAINBOW_SHIFT          = 0;     // Max random hue jitter per phrase in degrees (0 disables)
+  const DARK_CUTOFF            = 0.028; // Max-channel cutoff below which pure #000 background gets no text
+  const TARGET_PHRASES_DESKTOP = 6200;  // Target phrase count on desktop screens
+  const TARGET_PHRASES_MOBILE  = 1800;  // Target phrase count on phone screens
+  const FONT_SIZE_MIN          = 4.6;   // Minimum phrase font size (CSS px)
+  const FONT_SIZE_MAX          = 5.6;   // Maximum phrase font size (CSS px)
+  const HOVER_SCALE            = 3.0;   // Crisp vector magnification on the single hovered phrase
+
+  // Internal layout, audio DSP & 60 fps rendering constants
+  const MUSIC_START_SECONDS = 0.0;      // New music clip starts right from 0:00
+  const MUSIC_FADE_IN_S     = 1.15;     // Soft cosine fade-in out of silence
+  const MUSIC_FADE_OUT_S    = 3.2;      // Long dreamy cosine fade-out at the end
+  const MUSIC_SIDE_LEVEL    = 0.03;     // Aggressive mid-side ducking (-30 dB wide stereo BGM cut)
+  const VIEWPORT_MARGIN     = 0;        // Full uncropped ratio touching the viewport edges
+  const SHADOW_FLOOR        = 0.16;     // Subtle lift so dark hair curls show as dim brown/gray text
+  const PHOTO_GAMMA         = 0.78;     // Lifts midtones to compensate for dark gaps between letters
+  const GRADIENT_STOP_PX    = 2;        // Fine horizontal photo sampling spacing (CSS px)
+  const ROW_HEIGHT_FACTOR   = 0.90;     // Tight row height for brighter, nearly photographic clarity
+  const GAP_EM              = 0.18;     // Tight horizontal gap between phrases in em
+  const MAX_DPR             = 2;        // Cap overlay devicePixelRatio for 60 fps flight
+  const MAX_CACHE_W         = 3840;     // Supersampled cache max width (zero pixelation on 1x displays)
+  const MAX_CACHE_H         = 2160;     // Supersampled cache max height
+  const FLIGHT_SPRITE_FS    = 26;       // Base px size for pre-baked 60 fps GPU flight atlases
+  const HERO_BASE_FS        = 160;      // Vector base size scaled cleanly for O-zoom (zero Skia blowout)
+  const FONT_LOAD_TIMEOUT   = 4500;     // Max ms to wait for Google Fonts before starting
+  const REDUCED_SECONDS     = 3;        // Sequence duration under prefers-reduced-motion
+
+  // 6 photo-matched tint palettes for zero-lag GPU flight sprites (exact photo colors stamp on landing)
+  const FLIGHT_PALETTE = [
+    [245, 232, 224], // Bright ivory highlight
+    [232, 182, 152], // Warm peach skin
+    [176, 114, 88],  // Warm tan shadow
+    [214, 108, 122], // Rose / lips
+    [122, 92, 82],   // Dim warm espresso hair
+    [104, 100, 102]  // Dim charcoal hair
+  ];
+
+  // =========================================================================
+  // FONT STACKS & RTL DETECTION
+  // =========================================================================
+  const BASE_FONT_TAIL = [
+    '"Noto Sans"',
+    '"Noto Sans Devanagari"',
+    '"Noto Sans Bengali"',
+    '"Noto Sans Gurmukhi"',
+    '"Noto Sans Gujarati"',
+    '"Noto Sans Oriya"',
+    '"Noto Sans Tamil"',
+    '"Noto Sans Telugu"',
+    '"Noto Sans Kannada"',
+    '"Noto Sans Malayalam"',
+    '"Noto Sans Sinhala"',
+    '"Noto Sans Ol Chiki"',
+    '"Noto Sans Meetei Mayek"',
+    '"Noto Sans Arabic"',
+    '"Noto Sans Hebrew"',
+    '"Noto Sans Thaana"',
+    '"Noto Sans Syriac"',
+    '"Noto Sans Thai"',
+    '"Noto Sans Lao"',
+    '"Noto Sans Khmer"',
+    '"Noto Sans Myanmar"',
+    '"Noto Serif Tibetan"',
+    '"Noto Sans Georgian"',
+    '"Noto Sans Armenian"',
+    '"Noto Sans Ethiopic"',
+    '"Noto Sans Tifinagh"',
+    '"Noto Sans NKo"',
+    '"Noto Sans Adlam"',
+    '"Noto Sans Cherokee"',
+    '"Noto Sans Canadian Aboriginal"',
+    '"Noto Sans Javanese"',
+    '"Noto Sans Sundanese"',
+    '"Noto Sans SC"',
+    '"Noto Sans TC"',
+    '"Noto Sans JP"',
+    '"Noto Sans KR"'
+  ].join(", ");
+
+  const DEFAULT_FONT_STACK = `system-ui, "Segoe UI", ${BASE_FONT_TAIL}, sans-serif`;
+
+  // Script-specific Google Fonts to ensure glyphs load and shape correctly
+  const SCRIPT_FONTS = [
+    { family: "Noto Sans",                     re: /[\u00C0-\u024F\u0250-\u02AF\u0370-\u03FF\u0400-\u052F\u1E00-\u1EFF]/ },
+    { family: "Noto Sans Arabic",              re: /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/ },
+    { family: "Noto Sans Hebrew",              re: /[\u0590-\u05FF]/ },
+    { family: "Noto Sans Thaana",              re: /[\u0780-\u07BF]/ },
+    { family: "Noto Sans Syriac",              re: /[\u0700-\u074F]/ },
+    { family: "Noto Sans Devanagari",          re: /[\u0900-\u097F]/ },
+    { family: "Noto Sans Bengali",             re: /[\u0980-\u09FF]/ },
+    { family: "Noto Sans Gurmukhi",            re: /[\u0A00-\u0A7F]/ },
+    { family: "Noto Sans Gujarati",            re: /[\u0A80-\u0AFF]/ },
+    { family: "Noto Sans Oriya",               re: /[\u0B00-\u0B7F]/ },
+    { family: "Noto Sans Tamil",               re: /[\u0B80-\u0BFF]/ },
+    { family: "Noto Sans Telugu",              re: /[\u0C00-\u0C7F]/ },
+    { family: "Noto Sans Kannada",             re: /[\u0C80-\u0CFF]/ },
+    { family: "Noto Sans Malayalam",           re: /[\u0D00-\u0D7F]/ },
+    { family: "Noto Sans Sinhala",             re: /[\u0D80-\u0DFF]/ },
+    { family: "Noto Sans Ol Chiki",            re: /[\u1C50-\u1C7F]/ },
+    { family: "Noto Sans Meetei Mayek",        re: /[\uABC0-\uABFF]/ },
+    { family: "Noto Sans Thai",                re: /[\u0E00-\u0E7F]/ },
+    { family: "Noto Sans Lao",                 re: /[\u0E80-\u0EFF]/ },
+    { family: "Noto Serif Tibetan",            re: /[\u0F00-\u0FFF]/ },
+    { family: "Noto Sans Myanmar",             re: /[\u1000-\u109F]/ },
+    { family: "Noto Sans Georgian",            re: /[\u10A0-\u10FF]/ },
+    { family: "Noto Sans Armenian",            re: /[\u0530-\u058F]/ },
+    { family: "Noto Sans Ethiopic",            re: /[\u1200-\u137F]/ },
+    { family: "Noto Sans Khmer",               re: /[\u1780-\u17FF]/ },
+    { family: "Noto Sans Cherokee",            re: /[\u13A0-\u13FF\uAB70-\uABBF]/ },
+    { family: "Noto Sans Canadian Aboriginal", re: /[\u1400-\u167F]/ },
+    { family: "Noto Sans Tifinagh",            re: /[\u2D30-\u2D7F]/ },
+    { family: "Noto Sans NKo",                 re: /[\u07C0-\u07FF]/ },
+    { family: "Noto Sans Adlam",               re: /[\u{1E900}-\u{1E95F}]/u },
+    { family: "Noto Sans Javanese",            re: /[\uA980-\uA9DF]/ },
+    { family: "Noto Sans Sundanese",           re: /[\u1B80-\u1BBF]/ },
+    { family: "Noto Sans JP",                  re: /[\u3040-\u30FF]/ },
+    { family: "Noto Sans KR",                  re: /[\uAC00-\uD7AF]/ },
+    { family: "Noto Sans SC",                  re: /[\u4E00-\u9FFF]/ },
+    { family: "Noto Sans TC",                  re: /[\u4E00-\u9FFF]/ }
+  ];
+
+  // Right-to-left scripts (Arabic, Hebrew, Thaana, Syriac, N'Ko, Adlam, etc.)
+  const RTL_RE = /[\u0590-\u05FF\u0600-\u06FF\u0700-\u074F\u0750-\u077F\u0780-\u07BF\u07C0-\u07FF\u08A0-\u08FF\u{1E900}-\u{1E95F}]/u;
+
+  function fontStackForText(lang, text) {
+    // Give CJK variants the right regional glyph preference
+    if (lang === "Japanese") return `system-ui, "Segoe UI", "Noto Sans JP", ${BASE_FONT_TAIL}, sans-serif`;
+    if (lang === "Korean") return `system-ui, "Segoe UI", "Noto Sans KR", ${BASE_FONT_TAIL}, sans-serif`;
+    if (lang === "Cantonese" || lang === "Hokkien" || lang === "Hakka" || lang === "Teochew" || lang === "Literary Chinese") {
+      return `system-ui, "Segoe UI", "Noto Sans TC", ${BASE_FONT_TAIL}, sans-serif`;
+    }
+    if (lang === "Mandarin" || lang === "Shanghainese" || lang === "Sichuanese" || lang === "Wu Chinese") {
+      return `system-ui, "Segoe UI", "Noto Sans SC", ${BASE_FONT_TAIL}, sans-serif`;
+    }
+    for (const s of SCRIPT_FONTS) {
+      if (s.family === "Noto Sans SC" || s.family === "Noto Sans TC" || s.family === "Noto Sans JP" || s.family === "Noto Sans KR") continue;
+      if (s.re.test(text) && s.family !== "Noto Sans") {
+        // Place the exact script family right after system-ui/Segoe UI so shaping is reliable
+        return `system-ui, "Segoe UI", "${s.family}", ${BASE_FONT_TAIL}, sans-serif`;
+      }
+    }
+    return DEFAULT_FONT_STACK;
+  }
+
+  // =========================================================================
+  // LANGUAGES DATASET ("I love you" in 340+ verified languages & dialects)
+  // Romantic forms addressed to a woman; gender-neutral where available.
+  // Add or edit entries freely as { lang: "Name", text: "Phrase" }.
+  // =========================================================================
+  const LANGUAGES = [
+    // --- South Asia ---
+    { lang: "Hindi", text: "मुझे तुमसे प्यार है" },
+    { lang: "Urdu", text: "مجھے تم سے پیار ہے" },
+    { lang: "Bengali", text: "আমি তোমায় ভালোবাসি" },
+    { lang: "Assamese", text: "মই তোমাক ভাল পাওঁ" },
+    { lang: "Punjabi", text: "ਮੈਨੂੰ ਤੇਰੇ ਨਾਲ ਪਿਆਰ ਹੈ" },
+    { lang: "Punjabi (Shahmukhi)", text: "مینوں تیرے نال پیار اے" },
+    { lang: "Marathi", text: "माझं तुझ्यावर प्रेम आहे" },
+    { lang: "Gujarati", text: "હું તને પ્રેમ કરું છું" },
+    { lang: "Odia", text: "ମୁଁ ତୁମକୁ ଭଲପାଏ" },
+    { lang: "Tamil", text: "நான் உன்னைக் காதலிக்கிறேன்" },
+    { lang: "Telugu", text: "నేను నిన్ను ప్రేమిస్తున్నాను" },
+    { lang: "Kannada", text: "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ" },
+    { lang: "Malayalam", text: "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു" },
+    { lang: "Sinhala", text: "මම ඔයාට ආදරෙයි" },
+    { lang: "Nepali", text: "म तिमीलाई माया गर्छु" },
+    { lang: "Sanskrit", text: "त्वयि स्निह्यामि" },
+    { lang: "Maithili", text: "हम अहाँ सँ प्रेम करैत छी" },
+    { lang: "Bhojpuri", text: "हमरा तोहरा से प्यार बा" },
+    { lang: "Magahi", text: "हमरा तोरा से प्यार हौ" },
+    { lang: "Chhattisgarhi", text: "मोला तोर से मया हे" },
+    { lang: "Rajasthani", text: "म्हनै थारे सूं प्यार है" },
+    { lang: "Awadhi", text: "हमका तोहसे प्यार बा" },
+    { lang: "Haryanvi", text: "मनै तेरे तै प्यार है" },
+    { lang: "Konkani", text: "हांव तुजो मोग करतां" },
+    { lang: "Dogri", text: "मिगी तेरे कन्नै प्यार ऐ" },
+    { lang: "Sindhi", text: "مونکي تو سان پيار آهي" },
+    { lang: "Saraiki", text: "میکوں تیڈے نال پیار اے" },
+    { lang: "Santali", text: "ᱤᱧ ᱟᱢᱤᱧ ᱫᱩᱞᱟᱹᱲ ᱢᱮᱭᱟ" },
+    { lang: "Meitei", text: "ꯑꯩ ꯅꯪꯕꯨ ꯅꯨꯡꯁꯤ" },
+    { lang: "Bodo", text: "आं नोंखौ मोजां मोनो" },
+    { lang: "Dhivehi", text: "އަހަރެން ތިބާދެކެ ލޯބިވޭ" },
+    { lang: "Tulu", text: "ಯಾನ್ ನಿನ್ನ ಮೋಕೆ ಮಲ್ಪುವೆ" },
+    { lang: "Mizo", text: "Ka hmangaih che" },
+    { lang: "Khasi", text: "Nga ieid ia phi" },
+    { lang: "Kokborok", text: "Ang nono hamjago" },
+    { lang: "Garo", text: "Anga nangko ka·saa" },
+    { lang: "Nagamese", text: "Moi tumike bhal pai" },
+    { lang: "Ao", text: "Ni ne meim" },
+    { lang: "Dzongkha", text: "ང་ཁྱོད་ལུ་དགའ་" },
+    { lang: "Tibetan", text: "ང་ཁྱོད་ལ་དགའ།" },
+    { lang: "Balochi", text: "من ترا دوست داران" },
+    { lang: "Pashto", text: "زه له تا سره مینه لرم" },
+
+    // --- East Asia ---
+    { lang: "Mandarin", text: "我爱你" },
+    { lang: "Cantonese", text: "我愛你" },
+    { lang: "Hokkien", text: "我愛汝" },
+    { lang: "Shanghainese", text: "吾爱侬" },
+    { lang: "Hakka", text: "𠊎愛你" },
+    { lang: "Japanese", text: "愛してる" },
+    { lang: "Okinawan", text: "かなさんどー" },
+    { lang: "Korean", text: "사랑해" },
+    { lang: "Jeju", text: "사랑햄수다" },
+    { lang: "Mongolian", text: "Би чамд хайртай" },
+    { lang: "Uyghur", text: "مەن سىزنى ياخشى كۆرىمەن" },
+    { lang: "Zhuang", text: "Gou aiq mwngz" },
+    { lang: "Hmong", text: "Kuv hlub koj" },
+
+    // --- Southeast Asia ---
+    { lang: "Thai", text: "รักเธอ" },
+    { lang: "Northern Thai", text: "ฮักตั๋ว" },
+    { lang: "Isan", text: "ข้อยฮักเจ้า" },
+    { lang: "Lao", text: "ຂ້ອຍຮັກເຈົ້າ" },
+    { lang: "Khmer", text: "ខ្ញុំស្រឡាញ់អ្នក" },
+    { lang: "Burmese", text: "မင်းကိုချစ်တယ်" },
+    { lang: "Shan", text: "ၵဝ်ႁၵ်ႉမႂ်း" },
+    { lang: "Vietnamese", text: "Anh yêu em" },
+    { lang: "Malay", text: "Aku cinta padamu" },
+    { lang: "Indonesian", text: "Aku cinta kamu" },
+    { lang: "Javanese", text: "Aku tresna marang sliramu" },
+    { lang: "Javanese (Aksara)", text: "ꦲꦏꦸꦠꦿꦺꦱ꧀ꦤꦩꦫꦁꦏꦺꦴꦮꦺ" },
+    { lang: "Sundanese", text: "Abdi bogoh ka anjeun" },
+    { lang: "Sundanese (Aksara)", text: "ᮃᮘ᮪ᮓᮤ ᮘᮧᮌᮧᮂ ᮊ ᮃᮔ᮪ᮏᮩᮔ᮪" },
+    { lang: "Balinese", text: "Tiang tresna teken ragane" },
+    { lang: "Madurese", text: "Sengko' tresna ka ba'na" },
+    { lang: "Minangkabau", text: "Den cinto ka angkau" },
+    { lang: "Acehnese", text: "Lôn galak keu gata" },
+    { lang: "Buginese", text: "Upoji'ki" },
+    { lang: "Batak Toba", text: "Holong rohangku tu ho" },
+    { lang: "Banjar", text: "Ulun cinta lawan pian" },
+    { lang: "Tetum", text: "Ha'u hadomi ó" },
+    { lang: "Ambon Malay", text: "Beta cinta se" },
+    { lang: "Betawi", text: "Gue cinta ame lu" },
+    { lang: "Tagalog", text: "Mahal kita" },
+    { lang: "Cebuano", text: "Gihigugma tika" },
+    { lang: "Ilocano", text: "Ay-ayaten ka" },
+    { lang: "Hiligaynon", text: "Palangga ta ka" },
+    { lang: "Waray", text: "Hinigugma ko ikaw" },
+    { lang: "Kapampangan", text: "Kaluguran daka" },
+    { lang: "Pangasinan", text: "Inaro ta ka" },
+    { lang: "Bikol", text: "Namomotan ta ka" },
+    { lang: "Chavacano", text: "Ta ama yo contigo" },
+    { lang: "Ibanag", text: "Ayatan ta ka" },
+    { lang: "Kinaray-a", text: "Palangga ko ikaw" },
+    { lang: "Maranao", text: "Pkbabayaan ko ska" },
+    { lang: "Iban", text: "Aku rindu ka nuan" },
+    { lang: "Kadazan", text: "Oupus oku diau" },
+
+    // --- Middle East, Caucasus & Central Asia ---
+    { lang: "Arabic", text: "أحبكِ" },
+    { lang: "Egyptian Arabic", text: "بحبك" },
+    { lang: "Levantine Arabic", text: "بحبّك" },
+    { lang: "Moroccan Arabic", text: "كنبغيك" },
+    { lang: "Algerian Arabic", text: "نحبك" },
+    { lang: "Tunisian Arabic", text: "نحبّك" },
+    { lang: "Iraqi Arabic", text: "أحبچ" },
+    { lang: "Sudanese Arabic", text: "بريدك" },
+    { lang: "Hebrew", text: "אני אוהב אותך" },
+    { lang: "Yiddish", text: "איך האָב דיך ליב" },
+    { lang: "Ladino", text: "Yo te amo" },
+    { lang: "Syriac", text: "ܪܚܡܢܐ ܠܟܝ" },
+    { lang: "Persian", text: "دوستت دارم" },
+    { lang: "Tajik", text: "Ман туро дӯст медорам" },
+    { lang: "Kurdish (Kurmanji)", text: "Ez ji te hez dikim" },
+    { lang: "Kurdish (Sorani)", text: "خۆشم دەوێیت" },
+    { lang: "Ossetian", text: "Æз дæ уарзын" },
+    { lang: "Turkish", text: "Seni seviyorum" },
+    { lang: "Azerbaijani", text: "Mən səni sevirəm" },
+    { lang: "Azerbaijani (Arabic)", text: "من سنی سئویرم" },
+    { lang: "Crimean Tatar", text: "Men seni sevem" },
+    { lang: "Gagauz", text: "Bän seni severim" },
+    { lang: "Turkmen", text: "Men seni söýýärin" },
+    { lang: "Uzbek", text: "Men seni sevaman" },
+    { lang: "Kazakh", text: "Мен сені сүйемін" },
+    { lang: "Kyrgyz", text: "Мен сени сүйөм" },
+    { lang: "Tatar", text: "Мин сине яратам" },
+    { lang: "Tatar (Latin)", text: "Min sine yaratam" },
+    { lang: "Bashkir", text: "Мин һине яратам" },
+    { lang: "Chuvash", text: "Эпӗ сана юрататӑп" },
+    { lang: "Yakut", text: "Мин эйигин таптыыбын" },
+    { lang: "Tuvan", text: "Мен сеңээ ынак мен" },
+    { lang: "Karakalpak", text: "Men seni súyemen" },
+    { lang: "Kumyk", text: "Мен сени сюемен" },
+    { lang: "Karachay-Balkar", text: "Мен сени сюеме" },
+    { lang: "Nogai", text: "Мен сени суьйемен" },
+    { lang: "Armenian (Eastern)", text: "Ես քեզ սիրում եմ" },
+    { lang: "Armenian (Western)", text: "Ես քեզ կը սիրեմ" },
+    { lang: "Georgian", text: "მიყვარხარ" },
+    { lang: "Mingrelian", text: "მა სი მიორქ" },
+    { lang: "Laz", text: "Ma si maoropen" },
+    { lang: "Abkhaz", text: "Сара бара бзиа бызбоит" },
+    { lang: "Adyghe", text: "Сэ о шӀу усэлъэгъу" },
+    { lang: "Kabardian", text: "Сэ уэ фӀыуэ услъагъущ" },
+    { lang: "Chechen", text: "Суна хьо еза" },
+    { lang: "Ingush", text: "Сона хьо еза" },
+    { lang: "Avar", text: "Дие мун йокьула" },
+    { lang: "Lezgian", text: "Заз вун кӏанзава" },
+
+    // --- Europe ---
+    { lang: "English", text: "I love you" },
+    { lang: "Scots", text: "Ah loe ye" },
+    { lang: "Irish", text: "Tá grá agam duit" },
+    { lang: "Scottish Gaelic", text: "Tha gaol agam ort" },
+    { lang: "Welsh", text: "Rwy'n dy garu di" },
+    { lang: "Cornish", text: "My a'th kar" },
+    { lang: "Breton", text: "Da garout a ran" },
+    { lang: "Manx", text: "Ta graih aym ort" },
+    { lang: "French", text: "Je t'aime" },
+    { lang: "Occitan", text: "T'aimi" },
+    { lang: "Catalan", text: "T'estimo" },
+    { lang: "Valencian", text: "T'estime" },
+    { lang: "Aragonese", text: "T'aimo" },
+    { lang: "Aranese", text: "T'estimi" },
+    { lang: "Spanish", text: "Te amo" },
+    { lang: "Asturian", text: "Ámote" },
+    { lang: "Galician", text: "Ámote" },
+    { lang: "Portuguese", text: "Eu te amo" },
+    { lang: "Mirandese", text: "You te amo" },
+    { lang: "Italian", text: "Ti amo" },
+    { lang: "Sicilian", text: "T'amu" },
+    { lang: "Neapolitan", text: "Te voglio bene assaje" },
+    { lang: "Venetian", text: "Te vogio ben" },
+    { lang: "Lombard", text: "Te vöri ben" },
+    { lang: "Piedmontese", text: "It veuj bin" },
+    { lang: "Ligurian", text: "Te vêuggio ben" },
+    { lang: "Sardinian", text: "T'istimo" },
+    { lang: "Corsican", text: "Ti tengu caru" },
+    { lang: "Friulian", text: "Ti ûi ben" },
+    { lang: "Ladin", text: "Te oi bën" },
+    { lang: "Romansh", text: "Jau t'am" },
+    { lang: "Romanian", text: "Te iubesc" },
+    { lang: "Aromanian", text: "Ti voiescu" },
+    { lang: "Maltese", text: "Inħobbok" },
+    { lang: "German", text: "Ich liebe dich" },
+    { lang: "Swiss German", text: "Ich ha di lieb" },
+    { lang: "Bavarian", text: "I hob di lieb" },
+    { lang: "Cimbrian", text: "I liab di" },
+    { lang: "Luxembourgish", text: "Ech hunn dech gär" },
+    { lang: "Low German", text: "Ik heff di leev" },
+    { lang: "Dutch", text: "Ik hou van jou" },
+    { lang: "Limburgish", text: "Ich höb van dich" },
+    { lang: "West Frisian", text: "Ik hâld fan dy" },
+    { lang: "Afrikaans", text: "Ek het jou lief" },
+    { lang: "Danish", text: "Jeg elsker dig" },
+    { lang: "Norwegian (Bokmål)", text: "Jeg elsker deg" },
+    { lang: "Norwegian (Nynorsk)", text: "Eg elskar deg" },
+    { lang: "Swedish", text: "Jag älskar dig" },
+    { lang: "Icelandic", text: "Ég elska þig" },
+    { lang: "Faroese", text: "Eg elski teg" },
+    { lang: "Polish", text: "Kocham cię" },
+    { lang: "Kashubian", text: "Jô ce kòchóm" },
+    { lang: "Silesian", text: "Kochōm cie" },
+    { lang: "Czech", text: "Miluji tě" },
+    { lang: "Slovak", text: "Ľúbim ťa" },
+    { lang: "Upper Sorbian", text: "Lubuju će" },
+    { lang: "Lower Sorbian", text: "Lubujom śe" },
+    { lang: "Russian", text: "Я тебя люблю" },
+    { lang: "Ukrainian", text: "Я тебе кохаю" },
+    { lang: "Belarusian", text: "Я цябе кахаю" },
+    { lang: "Rusyn", text: "Я тя люблю" },
+    { lang: "Bulgarian", text: "Обичам те" },
+    { lang: "Macedonian", text: "Те сакам" },
+    { lang: "Serbian", text: "Волим те" },
+    { lang: "Croatian", text: "Volim te" },
+    { lang: "Slovenian", text: "Ljubim te" },
+    { lang: "Lithuanian", text: "Aš tave myliu" },
+    { lang: "Latvian", text: "Es tevi mīlu" },
+    { lang: "Latgalian", text: "Es tevi mīļoju" },
+    { lang: "Samogitian", text: "Aš tavi mylio" },
+    { lang: "Estonian", text: "Ma armastan sind" },
+    { lang: "Võro", text: "Ma armasta sinno" },
+    { lang: "Finnish", text: "Minä rakastan sinua" },
+    { lang: "Meänkieli", text: "Mie rakastan sinua" },
+    { lang: "Kven", text: "Mie rakastan sinuu" },
+    { lang: "Karelian", text: "Mie šinua šuvaičen" },
+    { lang: "Veps", text: "Minä armastan sindai" },
+    { lang: "Livonian", text: "Ma ārmastõb sīnda" },
+    { lang: "Hungarian", text: "Szeretlek" },
+    { lang: "Northern Sami", text: "Mun ráhkistan du" },
+    { lang: "Inari Sami", text: "Mun rähistam tuu" },
+    { lang: "Skolt Sami", text: "Mon räʹǩstam tuu" },
+    { lang: "Lule Sami", text: "Mån iehtsav duv" },
+    { lang: "Udmurt", text: "Мон тонэ яратӥсько" },
+    { lang: "Komi", text: "Ме тэнӧ радейта" },
+    { lang: "Meadow Mari", text: "Мый тыйым йӧратем" },
+    { lang: "Erzya", text: "Мон тонть вечктян" },
+    { lang: "Moksha", text: "Мон тонь кельктян" },
+    { lang: "Greek", text: "Σ' αγαπώ" },
+    { lang: "Pontic Greek", text: "Αγαπώ σε" },
+    { lang: "Albanian", text: "Të dua" },
+    { lang: "Basque", text: "Maite zaitut" },
+    { lang: "Romani", text: "Kamav tut" },
+    { lang: "Walloon", text: "Dji t' ainme" },
+    { lang: "Picard", text: "Ej t'ainme" },
+    { lang: "Norman", text: "J't'aime" },
+    { lang: "Franco-Provençal", text: "Je t'amo" },
+
+    // --- Africa ---
+    { lang: "Swahili", text: "Nakupenda" },
+    { lang: "Amharic", text: "እወድሻለሁ" },
+    { lang: "Tigrinya", text: "ኣፍቅረኪ እየ" },
+    { lang: "Ge'ez", text: "አፈቅረኪ" },
+    { lang: "Oromo", text: "Sin jaalladha" },
+    { lang: "Somali", text: "Waan ku jeclahay" },
+    { lang: "Hausa", text: "Ina son ki" },
+    { lang: "Yoruba", text: "Mo nífẹ̀ẹ́ rẹ" },
+    { lang: "Igbo", text: "A hụrụ m gị n'anya" },
+    { lang: "Fula", text: "Miɗo yiɗi ma" },
+    { lang: "Fula (Adlam)", text: "𞤃𞤭𞤯𞤮 𞤴𞤭𞤯𞤭 𞤥𞤢" },
+    { lang: "Wolof", text: "Nopp naa la" },
+    { lang: "Mandinka", text: "N'ka i kanu" },
+    { lang: "Bambara", text: "N b'i fɛ" },
+    { lang: "Manding (N'Ko)", text: "ߒ ߓߴߌ ߝߍ߬" },
+    { lang: "Twi", text: "Me dɔ wo" },
+    { lang: "Ewe", text: "Melɔ̃ wò" },
+    { lang: "Ga", text: "Mi sumɔ bo" },
+    { lang: "Fon", text: "Un yí wǎn nú we" },
+    { lang: "Moore", text: "Mam nonga fo" },
+    { lang: "Tiv", text: "M soo u" },
+    { lang: "Efik", text: "Mmama fi" },
+    { lang: "Zulu", text: "Ngiyakuthanda" },
+    { lang: "Xhosa", text: "Ndiyakuthanda" },
+    { lang: "Swati", text: "Ngiyakutsandza" },
+    { lang: "Sotho (Southern)", text: "Ke a o rata" },
+    { lang: "Sotho (Northern)", text: "Ke a go rata" },
+    { lang: "Tswana", text: "Ke a go rata" },
+    { lang: "Tsonga", text: "Ndza ku rhandza" },
+    { lang: "Venda", text: "Ndi a u funa" },
+    { lang: "Shona", text: "Ndinokuda" },
+    { lang: "Chichewa", text: "Ndimakukonda" },
+    { lang: "Tumbuka", text: "Nkhukutemwa" },
+    { lang: "Bemba", text: "Nalikutemwa" },
+    { lang: "Nyanja", text: "Nikukonda" },
+    { lang: "Lozi", text: "Na ku lata" },
+    { lang: "Tonga (Zambia)", text: "Ndilakuyanda" },
+    { lang: "Herero", text: "Me ku suvere" },
+    { lang: "Oshiwambo", text: "Ondi ku hole" },
+    { lang: "Kinyarwanda", text: "Ndagukunda" },
+    { lang: "Kirundi", text: "Ndagukunda cane" },
+    { lang: "Luganda", text: "Nkwagala" },
+    { lang: "Runyankole", text: "Ninkukunda" },
+    { lang: "Luo", text: "Aheri" },
+    { lang: "Kikuyu", text: "Nĩngwendete" },
+    { lang: "Kalenjin", text: "Achamin" },
+    { lang: "Maasai", text: "Anyorri iyie" },
+    { lang: "Dinka", text: "A nhiar yïn" },
+    { lang: "Lingala", text: "Nalingi yo" },
+    { lang: "Kikongo", text: "Mono ke zola nge" },
+    { lang: "Tshiluba", text: "Ndi mukunange" },
+    { lang: "Sango", text: "Mbi yê mo" },
+    { lang: "Duala", text: "Na tondi oa" },
+    { lang: "Ewondo", text: "Ma ding wa" },
+    { lang: "Malagasy", text: "Tiako ianao" },
+    { lang: "Mauritian Creole", text: "Mo kontan twa" },
+    { lang: "Seychellois Creole", text: "Mon kontan ou" },
+    { lang: "Réunion Creole", text: "Mi aim a ou" },
+    { lang: "Kabuverdianu", text: "N ta amau" },
+    { lang: "Comorian", text: "Nisuhupendza" },
+    { lang: "Tamazight (Tifinagh)", text: "ⵃⴻⵎⵎⵍⴰⵖ-ⴽⴻⵎ" },
+    { lang: "Kabyle", text: "Ḥemmlaɣ-kem" },
+    { lang: "Tashelhit", text: "Ar km ttirigh" },
+    { lang: "Sena", text: "Ndinakufuna" },
+
+    // --- Americas (Indigenous & Creoles) ---
+    { lang: "Quechua", text: "Kuyayki" },
+    { lang: "Aymara", text: "Munsmawa" },
+    { lang: "Guarani", text: "Rohayhu" },
+    { lang: "Mapuche", text: "Piwkeyeyu" },
+    { lang: "Nahuatl", text: "Nimitztlazohtla" },
+    { lang: "Yucatec Maya", text: "In yakumech" },
+    { lang: "K'iche'", text: "Katinwaj" },
+    { lang: "Kaqchikel", text: "Yatinwajo'" },
+    { lang: "Haitian Creole", text: "Mwen renmen ou" },
+    { lang: "Papiamento", text: "Mi ta stima bo" },
+    { lang: "Sranan Tongo", text: "Mi lobi yu" },
+    { lang: "Jamaican Patois", text: "Mi love yuh" },
+    { lang: "Louisiana Creole", text: "Mo lèm twa" },
+    { lang: "Cherokee", text: "ᎬᎨᏳᎢ" },
+    { lang: "Navajo", text: "Ayóó'ánííníshní" },
+    { lang: "Inuktitut", text: "ᓇᒡᓕᒋᕙᒋᑦ" },
+    { lang: "Greenlandic", text: "Asavakkit" },
+    { lang: "Cree (Syllabics)", text: "ᑭᓵᑭᐦᐃᑎᓐ" },
+    { lang: "Ojibwe", text: "Gizaagi'in" },
+    { lang: "Dakota", text: "Techihila" },
+    { lang: "Lakota", text: "Thečhíȟila" },
+    { lang: "Mohawk", text: "Konoronhkwa" },
+    { lang: "Mi'kmaq", text: "Kesalul" },
+    { lang: "Choctaw", text: "Chi hullo li" },
+    { lang: "Chickasaw", text: "Chiholloli" },
+    { lang: "Cheyenne", text: "Néméhotatse" },
+    { lang: "Hawaiian", text: "Aloha au iā ʻoe" },
+
+    // --- Oceania & Pacific ---
+    { lang: "Maori", text: "Kei te aroha au ki a koe" },
+    { lang: "Samoan", text: "Ou te alofa ia te oe" },
+    { lang: "Tongan", text: "ʻOku ou ʻofa ʻia koe" },
+    { lang: "Tahitian", text: "Ua here vau ia oe" },
+    { lang: "Rapa Nui", text: "Ka here au ia koe" },
+    { lang: "Cook Islands Māori", text: "Kua aroa au ia koe" },
+    { lang: "Tuvaluan", text: "E alofa au kia koe" },
+    { lang: "Tokelauan", text: "E alofa au ki a koe" },
+    { lang: "Fijian", text: "Au domoni iko" },
+    { lang: "Rotuman", text: "Gou hanisi ia 'ae" },
+    { lang: "Chamorro", text: "Hu guaiya hao" },
+    { lang: "Palauan", text: "Ak betik er kau" },
+    { lang: "Marshallese", text: "Ij yokwe yuk" },
+    { lang: "Gilbertese", text: "I tangiriko" },
+    { lang: "Tok Pisin", text: "Mi lavim yu" },
+    { lang: "Bislama", text: "Mi lavem yu" },
+    { lang: "Pijin", text: "Mi lavem iu" },
+    { lang: "Pitjantjatjara", text: "Ngayulu nyuntunya mukuringanyi" },
+
+    // --- Classical & Constructed ---
+    { lang: "Latin", text: "Amo te" },
+    { lang: "Ancient Greek", text: "Ἐρῶ σου" },
+    { lang: "Esperanto", text: "Mi amas vin" },
+    { lang: "Ido", text: "Me amas tu" },
+    { lang: "Interlingua", text: "Io te ama" },
+    { lang: "Volapük", text: "Löfob oli" },
+    { lang: "Toki Pona", text: "mi olin e sina" },
+    { lang: "Lojban", text: "mi prami do" },
+    { lang: "Lingua Franca Nova", text: "Me ama tu" },
+    { lang: "Novial", text: "Me ama vu" },
+    { lang: "Occidental", text: "Yo ama te" },
+    { lang: "Klingon", text: "qamuSHa'" },
+    { lang: "Quenya", text: "Melin tye" },
+    { lang: "Sindarin", text: "Gi melin" }
+  ];
+
+  // =========================================================================
+  // DOM & STATE
+  // =========================================================================
+  const cacheCanvas   = document.getElementById("cache-canvas");
+  const overlayCanvas = document.getElementById("overlay-canvas");
+  const langLabel     = document.getElementById("lang-label");
+  const finaleWhisper = document.getElementById("finale-whisper");
+  const noteOverlay   = document.getElementById("note-overlay");
+  const noteLine1     = document.getElementById("note-line-1");
+  const noteLine2     = document.getElementById("note-line-2");
+  const noteLine3     = document.getElementById("note-line-3");
+  const noteCue       = document.getElementById("note-cue");
+  const entryGate     = document.getElementById("entry-gate");
+  const rotateGate    = document.getElementById("rotate-gate");
+  const bgAudio       = document.getElementById("bg-audio");
+  const cacheCtx      = cacheCanvas.getContext("2d", { alpha: false });
+  const overlayCtx    = overlayCanvas.getContext("2d");
+
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let assetsReady = false;
+  let started = false;
+  let audioCtx = null;
+  let decodedMusicBuffer = null;
+  let musicSourceNode = null;
+  let musicGainNode = null;
+  let audioAnalyser = null;
+  let freqBins = null;
+  let prevVocalEnergy = 0;
+  let beatPulse = 0;
+  let audioStartCtxTime = 0;
+  let usingWebAudio = false;
+  let fallbackAudioActive = false;
+
+  // Lightweight pre-baked glow sprite for landing kiss sparks & ambient post-finish twinkle
+  const SPARK_MAX = 48;
+  const sparkPool = [];
+  let sparkSprite = null;
+  let sparkleRafId = null;
+  let ambientSparkles = [];
+  let lastSparkleTs = 0;
+  let sweepCanvas = null;
+  let sweepCtx = null;
+  let finaleElapsed = 0;
+  let whisperShown = false;
+  let noteStep = 0;
+  let noteOpen = false;
+  let noteDismissed = false;
+  let noteCanDismiss = false;
+
+  let sourceImage = null;          // Loaded HTMLImageElement or fallback Canvas
+  let validLanguages = [];         // Languages passing missing-glyph check
+  let flightAtlases = [];          // 6 pre-tinted GPU sprite atlases for locked 60 fps wave
+  let flightMeta = [];             // Per-language sprite rect & baseline geometry inside atlas
+  let finalCanvas = null;          // Pre-rendered supersampled portrait for instant 'lighten' stamping
+  let finalCtx = null;
+  let heroEnGeom = null;           // Pre-measured exact 'o' hole geometry for English O-zoom
+  let heroEnglishPhrase = null;
+  let heroHindiPhrase = null;
+  let viewW = 0;
+  let viewH = 0;
+  let dpr = 1;
+  let cacheDpr = 2;
+  let lastViewportW = 0;
+  let lastViewportH = 0;
+
+  let phrases = [];                // Active phrase objects (spatial order)
+  let animQueue = [];              // Same phrases sorted by startTime for O(active) animation loop
+  let activeStartIdx = 0;          // Cursor skipping already-landed prefix
+  let rows = [];                   // Spatial rows for O(1) row lookup on hover
+  let rowHeight = 5;
+  let rowsStartY = 0;
+  let activeFontSize = 5;
+  let picRect = { x: 0, y: 0, w: 0, h: 0 };
+
+  let rafId = null;
+  let lastFrameTs = 0;
+  let elapsed = 0;
+  let firstFrameRendered = false;
+  let assemblyDone = false;
+  let hoveredPhrase = null;
+  let hoverDirtyRect = null;
+  let resizeTimer = null;
+
+  // =========================================================================
+  // MATH & COLOR HELPERS (OKLCH)
+  // =========================================================================
+  const DEG_TO_RAD = Math.PI / 180;
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function srgbToLinear(c) {
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+
+  function linearToSrgb(c) {
+    return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+  }
+
+  // Standard Bjorn Ottosson sRGB [0..255] -> OKLCH { L, C, h }
+  function rgbToOklch(r255, g255, b255) {
+    const r = srgbToLinear(r255 / 255);
+    const g = srgbToLinear(g255 / 255);
+    const b = srgbToLinear(b255 / 255);
+
+    const l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b;
+    const m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b;
+    const s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b;
+
+    const l_ = Math.cbrt(l);
+    const m_ = Math.cbrt(m);
+    const s_ = Math.cbrt(s);
+
+    const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+    const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+    const bk = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+
+    const C = Math.hypot(a, bk);
+    const h = Math.atan2(bk, a);
+    return { L, C, h };
+  }
+
+  // OKLCH -> linear sRGB (returns [r, g, b], may be out of [0..1])
+  function oklchToLinearRgb(L, C, h) {
+    const a = C * Math.cos(h);
+    const bk = C * Math.sin(h);
+
+    const l_ = L + 0.3963377774 * a + 0.2158037573 * bk;
+    const m_ = L - 0.1055613458 * a - 0.0638541728 * bk;
+    const s_ = L - 0.0894841775 * a - 1.2914855480 * bk;
+
+    const l = l_ * l_ * l_;
+    const m = m_ * m_ * m_;
+    const s = s_ * s_ * s_;
+
+    const r =  4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+    const g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+    const b = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+    return [r, g, b];
+  }
+
+  function inSrgbGamut(rgb) {
+    return rgb[0] >= -0.0005 && rgb[0] <= 1.0005 &&
+           rgb[1] >= -0.0005 && rgb[1] <= 1.0005 &&
+           rgb[2] >= -0.0005 && rgb[2] <= 1.0005;
+  }
+
+  // Gamut-safe soft pastel OKLCH -> sRGB [0..255] via quick binary search on chroma
+  function oklchToSrgb255(L, C, h) {
+    let lo = 0;
+    let hi = C;
+    let best = oklchToLinearRgb(L, C, h);
+    if (!inSrgbGamut(best)) {
+      for (let i = 0; i < 8; i++) {
+        const mid = (lo + hi) * 0.5;
+        const test = oklchToLinearRgb(L, mid, h);
+        if (inSrgbGamut(test)) {
+          lo = mid;
+          best = test;
+        } else {
+          hi = mid;
+        }
+      }
+      if (!inSrgbGamut(best)) {
+        best = oklchToLinearRgb(L, lo, h);
+      }
+    }
+    return [
+      Math.round(clamp(linearToSrgb(clamp(best[0], 0, 1)), 0, 1) * 255),
+      Math.round(clamp(linearToSrgb(clamp(best[1], 0, 1)), 0, 1) * 255),
+      Math.round(clamp(linearToSrgb(clamp(best[2], 0, 1)), 0, 1) * 255)
+    ];
+  }
+
+  function gcd(a, b) {
+    while (b !== 0) {
+      const t = a % b;
+      a = b;
+      b = t;
+    }
+    return a;
+  }
+
+  function isPrime(n) {
+    if (n < 2) return false;
+    if (n % 2 === 0) return n === 2;
+    for (let i = 3; i * i <= n; i += 2) {
+      if (n % i === 0) return false;
+    }
+    return true;
+  }
+
+  // Pick a prime stride near n * 0.37 that is coprime to n
+  function pickPrimeStride(n) {
+    if (n <= 2) return 1;
+    let candidate = Math.max(3, Math.floor(n * 0.37));
+    if (candidate % 2 === 0) candidate++;
+    for (let offset = 0; offset < n; offset++) {
+      const p = candidate + offset * 2;
+      if (p < n && isPrime(p) && gcd(p, n) === 1) return p;
+    }
+    for (let p = 3; p < n; p += 2) {
+      if (isPrime(p) && gcd(p, n) === 1) return p;
+    }
+    return 1;
+  }
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function easeOutCubic(t) {
+    const u = 1 - t;
+    return 1 - u * u * u;
+  }
+
+  // =========================================================================
+  // FALLBACK RAINBOW-GRADIENT HEART (when photo.js is missing or empty)
+  // =========================================================================
+  function createFallbackHeart() {
+    const size = 960;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d");
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+
+    for (let py = 0; py < size; py++) {
+      // Normalized heart coordinates centered around origin
+      const ny = -(py / size - 0.5) * 2.55 + 0.16;
+      for (let px = 0; px < size; px++) {
+        const nx = (px / size - 0.5) * 2.65;
+        // Classic implicit heart equation: (x^2 + y^2 - 1)^3 - x^2 * y^3 <= 0
+        const a = nx * nx + ny * ny - 1;
+        const f = a * a * a - nx * nx * ny * ny * ny;
+        const idx = (py * size + px) * 4;
+        if (f <= 0) {
+          // Soft edge falloff and subtle internal tonal relief
+          const edge = clamp(Math.sqrt(-f) * 2.1, 0, 1);
+          const highlight = clamp(1.05 - Math.hypot(nx + 0.25, ny - 0.35) * 0.42, 0.45, 1.0);
+          const lum = edge * highlight;
+          const hue = ((px / size) * 0.85 + (py / size) * 0.35) * Math.PI * 2;
+          const rgb = oklchToSrgb255(0.45 + 0.48 * lum, 0.16 * edge, hue);
+          data[idx]     = rgb[0];
+          data[idx + 1] = rgb[1];
+          data[idx + 2] = rgb[2];
+          data[idx + 3] = 255;
+        } else {
+          data[idx] = 0;
+          data[idx + 1] = 0;
+          data[idx + 2] = 0;
+          data[idx + 3] = 255;
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  function loadPhotoSource() {
+    const uri = typeof window.PHOTO_DATA_URI === "string" ? window.PHOTO_DATA_URI.trim() : "";
+    if (!uri) {
+      return Promise.resolve(createFallbackHeart());
+    }
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(createFallbackHeart());
+      img.src = uri;
+    });
+  }
+
+  // =========================================================================
+  // FONT LOADING & MISSING-GLYPH SAFETY CHECK
+  // =========================================================================
+  function collectScriptSamples() {
+    const map = new Map();
+    for (const entry of LANGUAGES) {
+      const family = primaryFontFamilyFor(entry.lang, entry.text);
+      if (!family) continue;
+      const prev = map.get(family) || "";
+      map.set(family, prev + entry.text);
+    }
+    return map;
+  }
+
+  function primaryFontFamilyFor(lang, text) {
+    if (lang === "Japanese") return "Noto Sans JP";
+    if (lang === "Korean") return "Noto Sans KR";
+    if (lang === "Cantonese" || lang === "Hokkien" || lang === "Hakka" || lang === "Teochew" || lang === "Literary Chinese") {
+      return "Noto Sans TC";
+    }
+    if (lang === "Mandarin" || lang === "Shanghainese" || lang === "Sichuanese" || lang === "Wu Chinese") {
+      return "Noto Sans SC";
+    }
+    for (const s of SCRIPT_FONTS) {
+      if (s.family === "Noto Sans SC" || s.family === "Noto Sans TC" || s.family === "Noto Sans JP" || s.family === "Noto Sans KR") continue;
+      if (s.re.test(text) && s.family !== "Noto Sans") return s.family;
+    }
+    return "Noto Sans";
+  }
+
+  // Editorial serif display fonts for heroes, incoming 3D wave, and 3x hover
+  const DISPLAY_SERIF_MAP = [
+    { family: "Amiri",                 weight: "700", style: "", re: /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/ },
+    { family: "Noto Serif Devanagari", weight: "600", style: "", re: /[\u0900-\u097F]/ },
+    { family: "Noto Serif Bengali",    weight: "600", style: "", re: /[\u0980-\u09FF]/ },
+    { family: "Noto Serif Gurmukhi",   weight: "600", style: "", re: /[\u0A00-\u0A7F]/ },
+    { family: "Noto Serif Gujarati",   weight: "600", style: "", re: /[\u0A80-\u0AFF]/ },
+    { family: "Noto Serif Oriya",      weight: "600", style: "", re: /[\u0B00-\u0B7F]/ },
+    { family: "Noto Serif Tamil",      weight: "600", style: "", re: /[\u0B80-\u0BFF]/ },
+    { family: "Noto Serif Telugu",     weight: "600", style: "", re: /[\u0C00-\u0C7F]/ },
+    { family: "Noto Serif Kannada",    weight: "600", style: "", re: /[\u0C80-\u0CFF]/ },
+    { family: "Noto Serif Malayalam",  weight: "600", style: "", re: /[\u0D00-\u0D7F]/ },
+    { family: "Noto Serif Sinhala",    weight: "600", style: "", re: /[\u0D80-\u0DFF]/ },
+    { family: "Noto Serif Hebrew",     weight: "600", style: "", re: /[\u0590-\u05FF]/ },
+    { family: "Noto Serif Armenian",   weight: "600", style: "", re: /[\u0530-\u058F]/ },
+    { family: "Noto Serif Georgian",   weight: "600", style: "", re: /[\u10A0-\u10FF]/ },
+    { family: "Noto Serif Ethiopic",   weight: "600", style: "", re: /[\u1200-\u137F]/ },
+    { family: "Noto Serif Thai",       weight: "600", style: "", re: /[\u0E00-\u0E7F]/ },
+    { family: "Noto Serif Lao",        weight: "600", style: "", re: /[\u0E80-\u0EFF]/ },
+    { family: "Noto Serif Khmer",      weight: "600", style: "", re: /[\u1780-\u17FF]/ },
+    { family: "Noto Serif Myanmar",    weight: "600", style: "", re: /[\u1000-\u109F]/ },
+    { family: "Noto Serif Tibetan",    weight: "600", style: "", re: /[\u0F00-\u0FFF]/ },
+    { family: "Noto Serif JP",         weight: "600", style: "", re: /[\u3040-\u30FF]/ },
+    { family: "Noto Serif KR",         weight: "600", style: "", re: /[\uAC00-\uD7AF]/ }
+  ];
+
+  function displayFontSpec(lang, text, baseStack, px) {
+    if (lang === "English") {
+      return `italic 600 ${px}px "Cormorant Garamond", "Noto Serif", Georgia, serif`;
+    }
+    if (lang === "Hindi") {
+      return `400 ${px}px "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif`;
+    }
+    if (lang === "Cantonese" || lang === "Hokkien" || lang === "Hakka" || lang === "Teochew" || lang === "Literary Chinese") {
+      return `600 ${px}px "Noto Serif TC", ${baseStack}`;
+    }
+    if (lang === "Mandarin" || lang === "Shanghainese" || lang === "Sichuanese" || lang === "Wu Chinese") {
+      return `600 ${px}px "Noto Serif SC", ${baseStack}`;
+    }
+    for (let i = 0; i < DISPLAY_SERIF_MAP.length; i++) {
+      const m = DISPLAY_SERIF_MAP[i];
+      if (m.re.test(text)) {
+        return `${m.style ? m.style + " " : ""}${m.weight} ${px}px "${m.family}", ${baseStack}`;
+      }
+    }
+    // Check non-Latin scripts without a Noto Serif counterpart so they keep crisp Noto Sans
+    if (/[\u0700-\u074F\u0780-\u07FF\u13A0-\u167F\u1B80-\u1BBF\u1C50-\u1C7F\u2D30-\u2D7F\uA980-\uA9DF\uABC0-\uABFF\u{1E900}-\u{1E95F}]/u.test(text)) {
+      return `600 ${px}px ${baseStack}`;
+    }
+    // Refined Latin / Cyrillic / Greek serif for all remaining languages
+    return `600 ${px}px "Cormorant Garamond", "Noto Serif", ${baseStack}`;
+  }
+
+  function buildSparkSprite() {
+    if (sparkSprite) return;
+    sparkSprite = document.createElement("canvas");
+    sparkSprite.width = 48;
+    sparkSprite.height = 48;
+    const sCtx = sparkSprite.getContext("2d");
+    const g = sCtx.createRadialGradient(24, 24, 0, 24, 24, 24);
+    g.addColorStop(0, "rgba(255,244,232,1)");
+    g.addColorStop(0.28, "rgba(255,222,198,0.68)");
+    g.addColorStop(0.65, "rgba(255,204,178,0.16)");
+    g.addColorStop(1, "rgba(255,204,178,0)");
+    sCtx.fillStyle = g;
+    sCtx.fillRect(0, 0, 48, 48);
+  }
+
+  function spawnSpark(x, y, maxR, dur) {
+    if (sparkPool.length >= SPARK_MAX) sparkPool.shift();
+    sparkPool.push({ x, y, age: 0, dur, maxR });
+  }
+
+  function waitForFonts() {
+    if (!document.fonts || !document.fonts.load) {
+      return Promise.resolve();
+    }
+    const samples = collectScriptSamples();
+    const jobs = [
+      document.fonts.load('italic 600 48px "Cormorant Garamond"', "I love you").catch(() => null),
+      document.fonts.load('600 20px "Cormorant Garamond"', "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz").catch(() => null),
+      document.fonts.load('400 48px "Tiro Devanagari Hindi"', "मुझे तुमसे प्यार है").catch(() => null),
+      document.fonts.load('600 24px "Noto Serif"', "I love you Я тебя люблю Σ' αγαπώ").catch(() => null),
+      document.fonts.load('700 24px "Amiri"', "أحبكِ دوستت دارم").catch(() => null)
+    ];
+    for (const [family, rawText] of samples.entries()) {
+      const unique = Array.from(new Set(rawText)).join("").slice(0, 200);
+      jobs.push(document.fonts.load(`600 16px "${family}"`, unique).catch(() => null));
+    }
+    const allFonts = Promise.allSettled(jobs).then(() => document.fonts.ready.catch(() => null));
+    const timeout = new Promise((resolve) => setTimeout(resolve, FONT_LOAD_TIMEOUT));
+    return Promise.race([allFonts, timeout]);
+  }
+
+  // Silently drop any phrase containing a glyph rendered as a missing-glyph box (tofu)
+  function filterRenderableLanguages() {
+    const testSize = 28;
+    const probeCanvas = document.createElement("canvas");
+    probeCanvas.width = 40;
+    probeCanvas.height = 40;
+    const pCtx = probeCanvas.getContext("2d", { willReadFrequently: true });
+
+    const charCache = new Map();
+    const tofuCache = new Map();
+
+    // Regex matching base letters/numbers; skips spaces, format chars, combining marks
+    let isLetterOrNum;
+    try {
+      isLetterOrNum = /[\p{L}\p{N}]/u;
+    } catch (_) {
+      isLetterOrNum = /\S/;
+    }
+
+    function renderGlyphPixels(ch, fontStr) {
+      pCtx.clearRect(0, 0, 40, 40);
+      pCtx.font = fontStr;
+      pCtx.fillStyle = "#fff";
+      pCtx.textAlign = "center";
+      pCtx.textBaseline = "middle";
+      pCtx.fillText(ch, 20, 20);
+      return pCtx.getImageData(0, 0, 40, 40).data;
+    }
+
+    function isSameGlyph(a, b) {
+      let diff = 0;
+      let inkA = 0;
+      let inkB = 0;
+      for (let i = 3; i < a.length; i += 4) {
+        const av = a[i];
+        const bv = b[i];
+        if (av > 20) inkA++;
+        if (bv > 20) inkB++;
+        diff += Math.abs(av - bv);
+      }
+      if (inkA === 0) return true; // Blank glyph -> cannot render safely
+      if (Math.abs(inkA - inkB) > 25) return false;
+      return diff / (Math.max(inkA, inkB, 1) * 255) < 0.04;
+    }
+
+    function getTofuSignatures(fontStr) {
+      let sigs = tofuCache.get(fontStr);
+      if (sigs) return sigs;
+      sigs = [
+        renderGlyphPixels("\u0378", fontStr), // Unassigned Greek slot
+        renderGlyphPixels("\u0530", fontStr), // Unassigned Armenian slot
+        renderGlyphPixels("\uFDD0", fontStr)  // Permanent Unicode noncharacter
+      ];
+      tofuCache.set(fontStr, sigs);
+      return sigs;
+    }
+
+    function isCharSupported(ch, fontStr) {
+      const key = fontStr + "\0" + ch;
+      const cached = charCache.get(key);
+      if (cached !== undefined) return cached;
+      const pixels = renderGlyphPixels(ch, fontStr);
+      const sigs = getTofuSignatures(fontStr);
+      let bad = false;
+      for (let i = 0; i < sigs.length; i++) {
+        if (isSameGlyph(pixels, sigs[i])) {
+          bad = true;
+          break;
+        }
+      }
+      charCache.set(key, !bad);
+      return !bad;
+    }
+
+    const seen = new Set();
+    const out = [];
+    for (const entry of LANGUAGES) {
+      if (!entry || !entry.lang || !entry.text) continue;
+      if (seen.has(entry.lang)) continue;
+      const stack = fontStackForText(entry.lang, entry.text);
+      const fontStr = `600 ${testSize}px ${stack}`;
+      let ok = true;
+      for (const ch of entry.text) {
+        if (!isLetterOrNum.test(ch)) continue;
+        if (!isCharSupported(ch, fontStr)) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) {
+        seen.add(entry.lang);
+        out.push({
+          lang: entry.lang,
+          text: entry.text,
+          isRtl: RTL_RE.test(entry.text),
+          stack
+        });
+      }
+    }
+    return out;
+  }
+
+  // Map real photo RGB to display RGB, keeping pure #000 background empty and
+  // gently lifting near-black hair curls so they read as dim brown/gray text.
+  function mapPhotoColor(r, g, b, hueJitterRad) {
+    const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+    if (maxC < DARK_CUTOFF * 255) return null;
+
+    const L = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    const tL = SHADOW_FLOOR + (1 - SHADOW_FLOOR) * Math.pow(clamp(L, 0, 1), PHOTO_GAMMA);
+
+    // Blend additive neutral lift in shadows (prevents magenta shift in dark hair)
+    // with ratio scaling in midtones/highlights (preserves skin, lips, eyes, gold trim).
+    const scale = Math.min(1.32, tL / Math.max(L, 0.055));
+    const add = (tL - L) * 255;
+    const mix = smoothstep(0.10, 0.50, L);
+    let outR = (r + add) * (1 - mix) + (r * scale) * mix;
+    let outG = (g + add) * (1 - mix) + (g * scale) * mix;
+    let outB = (b + add) * (1 - mix) + (b * scale) * mix;
+
+    if (CHROMA_BOOST !== 1) {
+      const mL = 0.2126 * outR + 0.7152 * outG + 0.0722 * outB;
+      outR = mL + (outR - mL) * CHROMA_BOOST;
+      outG = mL + (outG - mL) * CHROMA_BOOST;
+      outB = mL + (outB - mL) * CHROMA_BOOST;
+    }
+    if (LIGHT_MIN > 0 || LIGHT_MAX < 1) {
+      const span = LIGHT_MAX - LIGHT_MIN;
+      outR = outR * span + LIGHT_MIN * 255;
+      outG = outG * span + LIGHT_MIN * 255;
+      outB = outB * span + LIGHT_MIN * 255;
+    }
+    if (hueJitterRad !== 0) {
+      const oklch = rgbToOklch(clamp(outR, 0, 255), clamp(outG, 0, 255), clamp(outB, 0, 255));
+      return oklchToSrgb255(oklch.L, oklch.C, oklch.h + hueJitterRad);
+    }
+    return [
+      Math.round(clamp(outR, 0, 255)),
+      Math.round(clamp(outG, 0, 255)),
+      Math.round(clamp(outB, 0, 255))
+    ];
+  }
+
+  // Lift very dark colors softly so incoming huge phrases and hover labels stay legible on #000
+  function liftForReadability(rgb, minMax) {
+    const [r, g, b] = rgb;
+    const maxC = Math.max(r, g, b, 1);
+    if (maxC >= minMax) return [r, g, b];
+    const target = minMax;
+    const add = (target - maxC) * 0.72;
+    const scale = target / maxC;
+    const mix = smoothstep(40, 120, maxC);
+    return [
+      Math.round(clamp((r + add) * (1 - mix) + (r * scale) * mix, 0, 255)),
+      Math.round(clamp((g + add) * (1 - mix) + (g * scale) * mix, 0, 255)),
+      Math.round(clamp((b + add) * (1 - mix) + (b * scale) * mix, 0, 255))
+    ];
+  }
+
+  function buildSampleData(img, targetW, targetH) {
+    const srcW = img.naturalWidth || img.width;
+    const srcH = img.naturalHeight || img.height;
+
+    let curSource = img;
+    let curW = srcW;
+    let curH = srcH;
+
+    // Stepwise halving prevents aliasing when shrinking large photos
+    while (curW * 0.5 >= targetW && curH * 0.5 >= targetH) {
+      const nextW = Math.max(1, Math.round(curW * 0.5));
+      const nextH = Math.max(1, Math.round(curH * 0.5));
+      const step = document.createElement("canvas");
+      step.width = nextW;
+      step.height = nextH;
+      const sCtx = step.getContext("2d");
+      sCtx.fillStyle = "#000";
+      sCtx.fillRect(0, 0, nextW, nextH);
+      sCtx.imageSmoothingEnabled = true;
+      sCtx.imageSmoothingQuality = "high";
+      sCtx.drawImage(curSource, 0, 0, nextW, nextH);
+      curSource = step;
+      curW = nextW;
+      curH = nextH;
+    }
+
+    const w = Math.max(1, Math.round(targetW));
+    const h = Math.max(1, Math.round(targetH));
+    const out = document.createElement("canvas");
+    out.width = w;
+    out.height = h;
+    const oCtx = out.getContext("2d", { willReadFrequently: true });
+    oCtx.fillStyle = "#000";
+    oCtx.fillRect(0, 0, w, h);
+    oCtx.imageSmoothingEnabled = true;
+    oCtx.imageSmoothingQuality = "high";
+    oCtx.drawImage(curSource, 0, 0, w, h);
+
+    const rgba = oCtx.getImageData(0, 0, w, h).data;
+    const count = w * h;
+    const threshold = DARK_CUTOFF * 255;
+    let litPixels = 0;
+    for (let i = 0; i < count; i++) {
+      const p = i * 4;
+      const maxC = Math.max(rgba[p], rgba[p + 1], rgba[p + 2]);
+      if (maxC >= threshold) litPixels++;
+    }
+
+    return {
+      w,
+      h,
+      rgba,
+      litFraction: litPixels / Math.max(1, count)
+    };
+  }
+
+  // Average RGB over a tight neighborhood matching original photo clarity
+  function sampleNeighborhood(sample, cx, cy, halfBandY) {
+    const { w, h, rgba } = sample;
+    const x0 = clamp(Math.floor(cx - 0.8), 0, w - 1);
+    const x1 = clamp(Math.ceil(cx + 0.8), 0, w - 1);
+    const y0 = clamp(Math.floor(cy - halfBandY), 0, h - 1);
+    const y1 = clamp(Math.ceil(cy + halfBandY), 0, h - 1);
+
+    let rSum = 0, gSum = 0, bSum = 0, n = 0;
+    for (let y = y0; y <= y1; y++) {
+      const rowOff = y * w;
+      for (let x = x0; x <= x1; x++) {
+        const p = (rowOff + x) * 4;
+        rSum += rgba[p];
+        gSum += rgba[p + 1];
+        bSum += rgba[p + 2];
+        n++;
+      }
+    }
+    if (n === 0) return { r: 0, g: 0, b: 0 };
+    return { r: rSum / n, g: gSum / n, b: bSum / n };
+  }
+
+  // =========================================================================
+  // LAYOUT & VECTOR RENDERING (zero pixelation at any scale)
+  // =========================================================================
+  function drawPhraseVector(ctx, p, cx, cy, fontSize, useFullGradient, flatColorCss, brighten) {
+    const scale = fontSize / p.fontSize;
+    const drawW = p.width * scale;
+    const leftX = cx - drawW * 0.5;
+    const baselineY = cy + fontSize * 0.34;
+
+    ctx.font = `600 ${fontSize}px ${p.stack}`;
+    ctx.direction = p.isRtl ? "rtl" : "ltr";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+
+    if (useFullGradient) {
+      const grad = ctx.createLinearGradient(leftX, 0, leftX + drawW, 0);
+      const stops = p.stops;
+      for (let s = 0; s < stops.length; s++) {
+        const st = stops[s];
+        if (!brighten || st.rgb === null) {
+          grad.addColorStop(st.frac, st.css);
+        } else {
+          const br = Math.round(st.rgb[0] + (255 - st.rgb[0]) * brighten);
+          const bg = Math.round(st.rgb[1] + (255 - st.rgb[1]) * brighten);
+          const bb = Math.round(st.rgb[2] + (255 - st.rgb[2]) * brighten);
+          grad.addColorStop(st.frac, `rgba(${br},${bg},${bb},${st.alpha.toFixed(3)})`);
+        }
+      }
+      ctx.fillStyle = grad;
+    } else {
+      ctx.fillStyle = flatColorCss;
+    }
+
+    // Render entire phrase as ONE text run so joining and conjuncts stay intact
+    ctx.fillText(p.text, leftX, baselineY);
+  }
+
+  // =========================================================================
+  // PRE-BAKED 60 FPS GPU FLIGHT SPRITE ATLASES (zero ctx.font churn in tick)
+  // =========================================================================
+  function buildFlightAtlases() {
+    flightMeta = new Array(validLanguages.length);
+    flightAtlases = [];
+    if (validLanguages.length === 0) return;
+
+    const atlasW = 2048;
+    const pad = 4;
+    const measureCanvas = document.createElement("canvas");
+    const mCtx = measureCanvas.getContext("2d");
+
+    // Pass 1: pack all unique language glyphs at FLIGHT_SPRITE_FS
+    let cx = pad;
+    let cy = pad;
+    let rowMaxH = 0;
+    const placements = new Array(validLanguages.length);
+
+    for (let i = 0; i < validLanguages.length; i++) {
+      const l = validLanguages[i];
+      mCtx.font = displayFontSpec(l.lang, l.text, l.stack, FLIGHT_SPRITE_FS);
+      mCtx.direction = l.isRtl ? "rtl" : "ltr";
+      const metrics = mCtx.measureText(l.text);
+      const textW = Math.max(4, metrics.width);
+      const asc = Math.max(
+        FLIGHT_SPRITE_FS * 0.96,
+        (metrics.actualBoundingBoxAscent || FLIGHT_SPRITE_FS * 0.85) + 3
+      );
+      const desc = Math.max(
+        FLIGHT_SPRITE_FS * 0.36,
+        (metrics.actualBoundingBoxDescent || FLIGHT_SPRITE_FS * 0.25) + 3
+      );
+      const sw = Math.ceil(textW + 6);
+      const sh = Math.ceil(asc + desc);
+
+      if (cx + sw + pad > atlasW) {
+        cx = pad;
+        cy += rowMaxH + pad;
+        rowMaxH = 0;
+      }
+      placements[i] = { sx: cx, sy: cy, sw, sh, textW, asc };
+      flightMeta[i] = {
+        sx: cx,
+        sy: cy,
+        sw,
+        sh,
+        // Normalized offsets relative to phrase center at FLIGHT_SPRITE_FS
+        offXNorm: (-(textW * 0.5 + 3)) / FLIGHT_SPRITE_FS,
+        offYNorm: (FLIGHT_SPRITE_FS * 0.34 - asc) / FLIGHT_SPRITE_FS,
+        wNorm: sw / FLIGHT_SPRITE_FS,
+        hNorm: sh / FLIGHT_SPRITE_FS
+      };
+      cx += sw + pad;
+      if (sh > rowMaxH) rowMaxH = sh;
+    }
+
+    const atlasH = Math.min(4096, Math.max(64, Math.ceil(cy + rowMaxH + pad)));
+    const whiteAtlas = document.createElement("canvas");
+    whiteAtlas.width = atlasW;
+    whiteAtlas.height = atlasH;
+    const wCtx = whiteAtlas.getContext("2d");
+    wCtx.fillStyle = "#fff";
+    wCtx.textAlign = "left";
+    wCtx.textBaseline = "alphabetic";
+
+    for (let i = 0; i < validLanguages.length; i++) {
+      const l = validLanguages[i];
+      const pl = placements[i];
+      wCtx.font = displayFontSpec(l.lang, l.text, l.stack, FLIGHT_SPRITE_FS);
+      wCtx.direction = l.isRtl ? "rtl" : "ltr";
+      wCtx.fillText(l.text, pl.sx + 3, pl.sy + pl.asc);
+    }
+
+    // Pass 2: clone whiteAtlas into 6 photo-matched tinted GPU atlases (6 instant fillRects)
+    for (let k = 0; k < FLIGHT_PALETTE.length; k++) {
+      const [r, g, b] = FLIGHT_PALETTE[k];
+      const c = document.createElement("canvas");
+      c.width = atlasW;
+      c.height = atlasH;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(whiteAtlas, 0, 0);
+      ctx.globalCompositeOperation = "source-in";
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fillRect(0, 0, atlasW, atlasH);
+      ctx.globalCompositeOperation = "source-over";
+      flightAtlases.push(c);
+    }
+  }
+
+  function nearestPaletteIndex(rgb) {
+    const r = rgb[0], g = rgb[1], b = rgb[2];
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < FLIGHT_PALETTE.length; i++) {
+      const pr = FLIGHT_PALETTE[i];
+      const dr = r - pr[0];
+      const dg = g - pr[1];
+      const db = b - pr[2];
+      const d = dr * dr + dg * dg + db * db;
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+    return bestIdx;
+  }
+
+  // Exact vector draw for the English hero zoom-out from inside the italic 'o' of "love"
+  function drawHeroEnglishOZoom(ctx, p, anchorX, anchorY, effectiveFS, brighten, p1, echoAlpha) {
+    const scale = effectiveFS / HERO_BASE_FS;
+    const leftLocal = -p.oCenterFromLeft;
+    // Shift anchor smoothly from exact sculpted 'o' hole center to phrase baseline
+    const holeY = p.oHoleOffsetY;
+    const baselineLocal = holeY + (HERO_BASE_FS * 0.34 - holeY) * p1;
+
+    const br = Math.round(p.heroRgb[0] + (255 - p.heroRgb[0]) * brighten);
+    const bg = Math.round(p.heroRgb[1] + (255 - p.heroRgb[1]) * brighten);
+    const bb = Math.round(p.heroRgb[2] + (255 - p.heroRgb[2]) * brighten);
+
+    ctx.save();
+    ctx.translate(anchorX, anchorY);
+    ctx.font = displayFontSpec("English", p.text, p.stack, HERO_BASE_FS);
+    ctx.direction = "ltr";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+
+    // Subtle dreamy lens echo trailing slightly ahead in scale
+    if (echoAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha *= echoAlpha;
+      const eScale = scale * 1.08;
+      ctx.scale(eScale, eScale);
+      ctx.fillStyle = `rgb(${br},${bg},${bb})`;
+      ctx.fillText(p.text, leftLocal, baselineLocal);
+      ctx.restore();
+    }
+
+    ctx.scale(scale, scale);
+    ctx.shadowColor = "rgba(255,224,198,0.52)";
+    ctx.shadowBlur = 22;
+    ctx.fillStyle = `rgb(${br},${bg},${bb})`;
+    ctx.fillText(p.text, leftLocal, baselineLocal);
+    ctx.restore();
+  }
+
+  function buildScene() {
+    hideHoverImmediate();
+    phrases = [];
+    rows = [];
+    heroEnglishPhrase = null;
+    heroHindiPhrase = null;
+    heroEnGeom = null;
+
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    // Supersample static portrait (>= 2x on 1x desktops) for razor-sharp micro-text
+    const maxScaleW = MAX_CACHE_W / Math.max(1, viewW);
+    const maxScaleH = MAX_CACHE_H / Math.max(1, viewH);
+    cacheDpr = Math.max(1, Math.min(Math.max(2, window.devicePixelRatio || 1), maxScaleW, maxScaleH));
+
+    const cachePxW = Math.max(1, Math.round(viewW * cacheDpr));
+    const cachePxH = Math.max(1, Math.round(viewH * cacheDpr));
+    cacheCanvas.width = cachePxW;
+    cacheCanvas.height = cachePxH;
+    overlayCanvas.width = Math.max(1, Math.round(viewW * dpr));
+    overlayCanvas.height = Math.max(1, Math.round(viewH * dpr));
+
+    if (!finalCanvas) finalCanvas = document.createElement("canvas");
+    finalCanvas.width = cachePxW;
+    finalCanvas.height = cachePxH;
+    finalCtx = finalCanvas.getContext("2d", { alpha: false });
+
+    cacheCtx.setTransform(cacheDpr, 0, 0, cacheDpr, 0, 0);
+    finalCtx.setTransform(cacheDpr, 0, 0, cacheDpr, 0, 0);
+    overlayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    cacheCtx.fillStyle = "#000";
+    cacheCtx.fillRect(0, 0, viewW, viewH);
+    finalCtx.fillStyle = "#000";
+    finalCtx.fillRect(0, 0, viewW, viewH);
+    overlayCtx.clearRect(0, 0, viewW, viewH);
+
+    if (!sourceImage || validLanguages.length === 0) return;
+
+    // Fit full uncropped photo ratio inside the viewport ("contain", zero margin)
+    const srcW = sourceImage.naturalWidth || sourceImage.width;
+    const srcH = sourceImage.naturalHeight || sourceImage.height;
+    const availW = viewW * (1 - 2 * VIEWPORT_MARGIN);
+    const availH = viewH * (1 - 2 * VIEWPORT_MARGIN);
+    const fitScale = Math.min(availW / srcW, availH / srcH);
+    const drawW = Math.max(1, srcW * fitScale);
+    const drawH = Math.max(1, srcH * fitScale);
+    const offsetX = (viewW - drawW) * 0.5;
+    const offsetY = (viewH - drawH) * 0.5;
+    picRect = { x: offsetX, y: offsetY, w: drawW, h: drawH };
+
+    const sample = buildSampleData(sourceImage, drawW, drawH);
+
+    // Measure average phrase width at 10px to scale font size toward target count
+    const measureCanvas = document.createElement("canvas");
+    const mCtx = measureCanvas.getContext("2d");
+    let widthSum10 = 0;
+    const sampleStep = Math.max(1, Math.floor(validLanguages.length / 80));
+    let sampleCount = 0;
+    for (let i = 0; i < validLanguages.length; i += sampleStep) {
+      const l = validLanguages[i];
+      mCtx.font = `600 10px ${l.stack}`;
+      mCtx.direction = l.isRtl ? "rtl" : "ltr";
+      widthSum10 += mCtx.measureText(l.text).width;
+      sampleCount++;
+    }
+    const avgWidth10 = sampleCount > 0 ? widthSum10 / sampleCount : 44;
+    const slotWidthAt1 = (avgWidth10 + GAP_EM * 10) / 10;
+    const slotAreaAt1 = slotWidthAt1 * ROW_HEIGHT_FACTOR;
+
+    const isMobile = viewW < 700 || (viewW < 900 && viewH > viewW);
+    const targetCount = isMobile ? TARGET_PHRASES_MOBILE : TARGET_PHRASES_DESKTOP;
+    const effLit = Math.max(0.22, sample.litFraction);
+    const solvedSize = Math.sqrt((drawW * drawH * effLit) / (slotAreaAt1 * targetCount));
+    const fontSize = clamp(solvedSize, FONT_SIZE_MIN, FONT_SIZE_MAX);
+    activeFontSize = fontSize;
+
+    rowHeight = fontSize * ROW_HEIGHT_FACTOR;
+    const baseGap = fontSize * GAP_EM;
+    const halfBandY = fontSize * 0.42;
+    const totalRows = Math.floor(drawH / rowHeight);
+    rowsStartY = offsetY + (drawH - totalRows * rowHeight) * 0.5;
+
+    const langOrder = validLanguages.map((_, idx) => idx);
+    shuffleArray(langOrder);
+    const langCount = langOrder.length;
+    const stride = pickPrimeStride(langCount);
+    let cursor = 0;
+    let cycleStep = 0;
+
+    function nextCycleCandidate() {
+      const idx = langOrder[(cursor * stride) % langCount];
+      cursor++;
+      cycleStep++;
+      if (cycleStep >= langCount) {
+        cycleStep = 0;
+        cursor = 0;
+        shuffleArray(langOrder);
+      }
+      return idx;
+    }
+
+    const englishIdx = validLanguages.findIndex((l) => l.lang === "English");
+    const hindiIdx   = validLanguages.findIndex((l) => l.lang === "Hindi");
+    const heroRowEn  = Math.round((offsetY + drawH * 0.44 - rowsStartY) / rowHeight);
+    const heroRowHi  = Math.round((offsetY + drawH * 0.57 - rowsStartY) / rowHeight);
+    const heroTargetXEn = offsetX + drawW * 0.56;
+    const heroTargetXHi = offsetX + drawW * 0.54;
+
+    const widthCache = new Float32Array(langCount);
+    for (let i = 0; i < langCount; i++) {
+      const l = validLanguages[i];
+      mCtx.font = `600 ${fontSize}px ${l.stack}`;
+      mCtx.direction = l.isRtl ? "rtl" : "ltr";
+      widthCache[i] = Math.max(2.5, mCtx.measureText(l.text).width);
+    }
+
+    let prevRowLangs = [];
+
+    for (let r = 0; r < totalRows; r++) {
+      const rowTop = rowsStartY + r * rowHeight;
+      const rowCenterY = rowTop + rowHeight * 0.5;
+      const localCenterY = rowCenterY - offsetY;
+      const rowPhrases = [];
+      const curRowLangs = [];
+
+      let x = offsetX + Math.random() * fontSize * 1.4;
+      let leftLangIdx = -1;
+
+      while (x < offsetX + drawW - fontSize * 0.5) {
+        let forcedHero = 0;
+        let chosenLangIdx = -1;
+
+        if (!heroEnglishPhrase && englishIdx >= 0 && r === heroRowEn && x >= heroTargetXEn - fontSize * 4) {
+          chosenLangIdx = englishIdx;
+          forcedHero = 1;
+        } else if (!heroHindiPhrase && hindiIdx >= 0 && r === heroRowHi && x >= heroTargetXHi - fontSize * 4) {
+          chosenLangIdx = hindiIdx;
+          forcedHero = 2;
+        } else {
+          let attempts = 0;
+          while (attempts < langCount) {
+            const cand = nextCycleCandidate();
+            attempts++;
+            if (cand === leftLangIdx) continue;
+            const cw = widthCache[cand];
+            let collidesAbove = false;
+            for (let k = 0; k < prevRowLangs.length; k++) {
+              const above = prevRowLangs[k];
+              if (above.x1 > x - baseGap * 0.4 && above.x0 < x + cw + baseGap * 0.4) {
+                if (above.langIdx === cand) {
+                  collidesAbove = true;
+                  break;
+                }
+              }
+            }
+            if (!collidesAbove) {
+              chosenLangIdx = cand;
+              break;
+            }
+          }
+        }
+        if (chosenLangIdx === -1) break;
+
+        const w = widthCache[chosenLangIdx];
+        if (x + w > offsetX + drawW + 0.5) break;
+
+        const stopCount = Math.max(2, Math.ceil(w / GRADIENT_STOP_PX) + 1);
+        const hueJitter = RAINBOW_SHIFT > 0
+          ? (Math.random() * 2 - 1) * RAINBOW_SHIFT * DEG_TO_RAD
+          : 0;
+
+        let litStops = 0;
+        let rWeighted = 0, gWeighted = 0, bWeighted = 0, wSum = 0;
+        const stops = new Array(stopCount);
+        const cutPx = DARK_CUTOFF * 255;
+
+        for (let s = 0; s < stopCount; s++) {
+          const frac = s / (stopCount - 1);
+          const localX = (x - offsetX) + frac * w;
+          const smp = sampleNeighborhood(sample, localX, localCenterY, halfBandY);
+          const maxC = Math.max(smp.r, smp.g, smp.b);
+
+          if (maxC < cutPx) {
+            stops[s] = { frac, rgb: null, alpha: 0, css: null };
+            continue;
+          }
+          const rgb = mapPhotoColor(smp.r, smp.g, smp.b, hueJitter);
+          if (!rgb) {
+            stops[s] = { frac, rgb: null, alpha: 0, css: null };
+            continue;
+          }
+          litStops++;
+          const alpha = smoothstep(cutPx, cutPx + 14, maxC);
+          rWeighted += rgb[0] * alpha;
+          gWeighted += rgb[1] * alpha;
+          bWeighted += rgb[2] * alpha;
+          wSum += alpha;
+
+          stops[s] = {
+            frac,
+            rgb,
+            alpha,
+            css: alpha >= 0.995
+              ? `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`
+              : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`
+          };
+        }
+
+        const stepGap = baseGap * (0.85 + Math.random() * 0.30);
+
+        if (litStops === 0 || (forcedHero === 0 && litStops / stopCount < 0.12) || wSum <= 0.01) {
+          x += w + stepGap;
+          continue;
+        }
+
+        let lastRgb = null;
+        for (let s = 0; s < stopCount; s++) {
+          if (stops[s].rgb !== null) {
+            lastRgb = stops[s].rgb;
+          } else if (lastRgb) {
+            stops[s].css = `rgba(${lastRgb[0]},${lastRgb[1]},${lastRgb[2]},0)`;
+          }
+        }
+        let nextRgb = null;
+        for (let s = stopCount - 1; s >= 0; s--) {
+          if (stops[s].rgb !== null) {
+            nextRgb = stops[s].rgb;
+          } else if (!stops[s].css && nextRgb) {
+            stops[s].css = `rgba(${nextRgb[0]},${nextRgb[1]},${nextRgb[2]},0)`;
+          } else if (!stops[s].css) {
+            stops[s].css = "rgba(0,0,0,0)";
+          }
+        }
+
+        const entry = validLanguages[chosenLangIdx];
+        const repR = Math.round(rWeighted / wSum);
+        const repG = Math.round(gWeighted / wSum);
+        const repB = Math.round(bWeighted / wSum);
+        const labelRgb = liftForReadability([repR, repG, repB], 175);
+        const flightRgb = liftForReadability([repR, repG, repB], 155);
+
+        const phraseObj = {
+          langIdx: chosenLangIdx,
+          paletteIdx: nearestPaletteIndex(flightRgb),
+          lang: entry.lang,
+          text: entry.text,
+          isRtl: entry.isRtl,
+          stack: entry.stack,
+          fontSize,
+          width: w,
+          stops,
+          xLeft: x,
+          xRight: x + w,
+          yTop: rowTop,
+          yBottom: rowTop + rowHeight,
+          centerX: x + w * 0.5,
+          centerY: rowCenterY,
+          // Cached source rectangle in finalCanvas (device px) for ultra-fast 'lighten' stamping
+          fx: Math.max(0, Math.floor((x - 1) * cacheDpr)),
+          fy: Math.max(0, Math.floor((rowTop - fontSize * 0.45) * cacheDpr)),
+          fw: 0,
+          fh: 0,
+          dstX: 0,
+          dstY: 0,
+          dstW: 0,
+          dstH: 0,
+          colorCss: `rgb(${labelRgb[0]},${labelRgb[1]},${labelRgb[2]})`,
+          borderCss: `rgba(${labelRgb[0]},${labelRgb[1]},${labelRgb[2]},0.6)`,
+          glowCss: `rgba(${labelRgb[0]},${labelRgb[1]},${labelRgb[2]},0.8)`,
+          flightColorCss: `rgb(${flightRgb[0]},${flightRgb[1]},${flightRgb[2]})`,
+          heroRgb: labelRgb,
+          isHero: false,
+          heroType: 0, // 1 = English O-zoom, 2 = Hindi 3D
+          startX: 0,
+          startY: 0,
+          startFontSize: fontSize,
+          midFontSize: fontSize,
+          oCenterFromLeft: 0,
+          wordCenterOffset: 0,
+          startTime: 0,
+          duration: 1,
+          landed: false
+        };
+
+        const fx2 = Math.min(cachePxW, Math.ceil((x + w + 1) * cacheDpr));
+        const fy2 = Math.min(cachePxH, Math.ceil((rowTop + rowHeight + fontSize * 0.45) * cacheDpr));
+        phraseObj.fw = Math.max(1, fx2 - phraseObj.fx);
+        phraseObj.fh = Math.max(1, fy2 - phraseObj.fy);
+        phraseObj.dstX = phraseObj.fx / cacheDpr;
+        phraseObj.dstY = phraseObj.fy / cacheDpr;
+        phraseObj.dstW = phraseObj.fw / cacheDpr;
+        phraseObj.dstH = phraseObj.fh / cacheDpr;
+
+        // Pre-render this exact phrase ONCE with its full multi-stop photo gradient into finalCanvas
+        drawPhraseVector(finalCtx, phraseObj, phraseObj.centerX, phraseObj.centerY, fontSize, true, null, 0);
+
+        phrases.push(phraseObj);
+        rowPhrases.push(phraseObj);
+        curRowLangs.push({ x0: x, x1: x + w, langIdx: chosenLangIdx });
+        leftLangIdx = chosenLangIdx;
+
+        if (forcedHero === 1) heroEnglishPhrase = phraseObj;
+        else if (forcedHero === 2) heroHindiPhrase = phraseObj;
+
+        x += w + stepGap;
+      }
+
+      rows.push({ yTop: rowTop, yBottom: rowTop + rowHeight, phrases: rowPhrases });
+      prevRowLangs = curRowLangs;
+    }
+
+    function fitFontSizeWithin(entryObj, desiredFS, maxWidthFrac, useDisplayFont) {
+      mCtx.font = useDisplayFont
+        ? displayFontSpec(entryObj.lang, entryObj.text, entryObj.stack, desiredFS)
+        : `600 ${desiredFS}px ${entryObj.stack}`;
+      mCtx.direction = entryObj.isRtl ? "rtl" : "ltr";
+      const mw = mCtx.measureText(entryObj.text).width || 1;
+      const limitW = viewW * maxWidthFrac;
+      const clampedFS = mw > limitW ? desiredFS * (limitW / mw) : desiredFS;
+      return { fs: clampedFS, w: mw * (clampedFS / desiredFS) };
+    }
+
+    // Music-synced choreography locked to the 16.08s clip:
+    //   0.00–1.52s: Luxury Cormorant Garamond italic zoom OUT from inside the 'o' of "love"
+    //   1.52–2.65s: Pulls straight back in 3D onto her cheek + soft landing kiss spark
+    //   2.70–4.95s: Tiro Devanagari Hindi pulls straight back in 3D + landing spark
+    //   4.95–6.00s: Eyes & smile bloom FIRST out of the dark
+    //   6.00s:      Beat drop + luminous radial ripple — wave blooms outward to hair & shoulders
+    //   15.55s:     Settles into peaceful portrait with whisper-soft living twinkle
+    const reduceMotion = reducedMotionQuery.matches;
+    const scaleTime = ASSEMBLY_SECONDS / 15.6;
+
+    if (reduceMotion) {
+      for (let i = 0; i < phrases.length; i++) {
+        const p = phrases[i];
+        p.startX = p.centerX;
+        p.startY = p.centerY;
+        p.startFontSize = p.fontSize;
+        p.duration = 0.55 + Math.random() * 0.25;
+        p.startTime = Math.random() * (REDUCED_SECONDS - p.duration);
+      }
+      animQueue = phrases.slice().sort((a, b) => a.startTime - b.startTime);
+      activeStartIdx = 0;
+      return;
+    }
+
+    const heroSet = new Set();
+
+    if (heroEnglishPhrase) {
+      heroSet.add(heroEnglishPhrase);
+      // Measure exact sculpted inner oval of italic lowercase 'o' in Cormorant Garamond
+      mCtx.font = displayFontSpec("English", heroEnglishPhrase.text, heroEnglishPhrase.stack, HERO_BASE_FS);
+      mCtx.direction = "ltr";
+      const prefixW = mCtx.measureText("I l").width;
+      const oMetrics = mCtx.measureText("o");
+      const oW = oMetrics.width;
+      const fullW = mCtx.measureText(heroEnglishPhrase.text).width;
+      heroEnglishPhrase.oCenterFromLeft = prefixW + oW * 0.52;
+      heroEnglishPhrase.oHoleOffsetY = ((oMetrics.actualBoundingBoxAscent || HERO_BASE_FS * 0.45) - (oMetrics.actualBoundingBoxDescent || 0)) * 0.5;
+      heroEnglishPhrase.wordCenterOffset = heroEnglishPhrase.oCenterFromLeft - fullW * 0.5;
+
+      const midFit = fitFontSizeWithin(heroEnglishPhrase, clamp(viewH * 0.165, 48, 120), 0.72, true);
+      heroEnglishPhrase.isHero = true;
+      heroEnglishPhrase.heroType = 1;
+      heroEnglishPhrase.startFontSize = Math.max(viewH * 5.8, 2800);
+      heroEnglishPhrase.midFontSize = midFit.fs;
+      heroEnglishPhrase.startX = viewW * 0.5;
+      heroEnglishPhrase.startY = viewH * 0.49;
+      heroEnglishPhrase.startTime = 0.02;
+      heroEnglishPhrase.duration = 2.62 * scaleTime;
+    }
+
+    if (heroHindiPhrase) {
+      heroSet.add(heroHindiPhrase);
+      const fit = fitFontSizeWithin(heroHindiPhrase, clamp(viewH * 0.118, 34, 86), 0.72, true);
+      heroHindiPhrase.isHero = true;
+      heroHindiPhrase.heroType = 2;
+      heroHindiPhrase.startFontSize = fit.fs;
+      heroHindiPhrase.startX = viewW * 0.5;
+      heroHindiPhrase.startY = viewH * 0.52;
+      heroHindiPhrase.startTime = 2.70 * scaleTime;
+      heroHindiPhrase.duration = 2.25 * scaleTime;
+    }
+
+    // Feature-first organic bloom: eyes & smile emerge first, then cheeks, curls & shoulders
+    const rest = phrases.filter((p) => !heroSet.has(p));
+    const eyeLX = picRect.x + picRect.w * 0.58;
+    const eyeLY = picRect.y + picRect.h * 0.31;
+    const eyeRX = picRect.x + picRect.w * 0.72;
+    const eyeRY = picRect.y + picRect.h * 0.36;
+    const lipX  = picRect.x + picRect.w * 0.62;
+    const lipY  = picRect.y + picRect.h * 0.66;
+    const normD = Math.max(1, Math.min(picRect.w, picRect.h));
+
+    for (let i = 0; i < rest.length; i++) {
+      const p = rest[i];
+      const dEyeL = Math.hypot(p.centerX - eyeLX, (p.centerY - eyeLY) * 1.12);
+      const dEyeR = Math.hypot(p.centerX - eyeRX, (p.centerY - eyeRY) * 1.12);
+      const dLip  = Math.hypot(p.centerX - lipX,  (p.centerY - lipY) * 1.15) * 1.06;
+      const coreDist = Math.min(dEyeL, dEyeR, dLip) / normD;
+      // Add organic random scatter so the bloom feels alive rather than geometrically rigid
+      p._bloomKey = coreDist + (Math.random() - 0.35) * 0.34;
+    }
+    rest.sort((a, b) => a._bloomKey - b._bloomKey);
+
+    const totalRest = rest.length;
+    const safeEdgeX = viewW * 0.06;
+    for (let i = 0; i < totalRest; i++) {
+      const p = rest[i];
+      const u = totalRest > 1 ? i / (totalRest - 1) : 1;
+
+      let startT;
+      let dur;
+      let desiredFS;
+      if (u < 0.028) {
+        // Pre-drop build (4.95s -> 6.00s): her eyes & smile softly spark alive
+        const v = u / 0.028;
+        startT = (4.95 + v * 1.05) * scaleTime;
+        dur = 0.78 * scaleTime;
+        desiredFS = clamp(viewH * 0.064, 24, 44);
+      } else if (u < 0.36) {
+        // Escalation drop right at 6.0s: cheeks, nose & bindi surge outward
+        const v = (u - 0.028) / 0.332;
+        startT = (6.0 + v * 3.4) * scaleTime;
+        dur = (0.58 - 0.14 * v) * scaleTime;
+        desiredFS = clamp(viewH * (0.056 - 0.012 * v), 20, 40);
+      } else if (u < 0.76) {
+        // Sustained climax stream: flowing dark curls frame her face
+        const v = (u - 0.36) / 0.40;
+        startT = (9.4 + v * 3.4) * scaleTime;
+        dur = (0.46 - 0.08 * v) * scaleTime;
+        desiredFS = clamp(viewH * (0.044 - 0.010 * v), 16, 32);
+      } else {
+        // Final graceful completion: shoulders & gold trim resolve at 15.55s
+        const v = (u - 0.76) / 0.24;
+        dur = 0.42 * scaleTime;
+        startT = (12.8 + v * (15.55 - 12.8 - 0.42)) * scaleTime;
+        desiredFS = clamp(viewH * (0.036 - 0.010 * v), 14, 26);
+      }
+
+      const fit = fitFontSizeWithin(p, desiredFS, 0.78, true);
+      const fromTop = Math.random() < 0.5;
+      const minX = safeEdgeX + fit.w * 0.5;
+      const maxX = Math.max(minX, viewW - safeEdgeX - fit.w * 0.5);
+
+      p.isHero = false;
+      p.heroType = 0;
+      p.startFontSize = fit.fs;
+      p.startX = clamp(p.centerX, minX, maxX);
+      p.startY = fromTop ? -fit.fs * 1.45 : viewH + fit.fs * 1.45;
+      p.startTime = startT;
+      p.duration = clamp(dur, 0.28, ASSEMBLY_SECONDS - startT);
+    }
+
+    animQueue = phrases.slice().sort((a, b) => a.startTime - b.startTime);
+    activeStartIdx = 0;
+  }
+
+  // =========================================================================
+  // DRAWING & LOCKED 60 FPS ANIMATION LOOP
+  // =========================================================================
+  // Copy exact pre-rendered phrase region from finalCanvas using 'lighten' (max RGB),
+  // preserving overlapping neighbors' tall ascenders & matras with zero font cost.
+  function stampPhraseToCache(p) {
+    cacheCtx.globalCompositeOperation = "lighten";
+    cacheCtx.drawImage(
+      finalCanvas,
+      p.fx, p.fy, p.fw, p.fh,
+      p.dstX, p.dstY, p.dstW, p.dstH
+    );
+    p.landed = true;
+  }
+
+  function stopLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    if (sparkleRafId !== null) {
+      cancelAnimationFrame(sparkleRafId);
+      sparkleRafId = null;
+    }
+  }
+
+  function renderAllLandedImmediate() {
+    stopLoop();
+    cacheCtx.globalCompositeOperation = "source-over";
+    cacheCtx.drawImage(finalCanvas, 0, 0, viewW, viewH);
+    overlayCtx.clearRect(0, 0, viewW, viewH);
+    for (let i = 0; i < phrases.length; i++) {
+      phrases[i].landed = true;
+    }
+    activeStartIdx = animQueue.length;
+    assemblyDone = true;
+    startAmbientSparkles(false);
+  }
+
+  // Whisper-soft living finish: 2–3 random bright phrases gently twinkle on #000
+  function positionFinaleWhisper() {
+    if (!finaleWhisper || !picRect.w || !picRect.h) return;
+    // Gently nestled in the dark shadow just right of her gold collar, beneath her smile
+    const wx = picRect.x + picRect.w * 0.665;
+    const wy = Math.min(viewH - 22, picRect.y + picRect.h * 0.885);
+    finaleWhisper.style.left = `${Math.round(wx)}px`;
+    finaleWhisper.style.top = `${Math.round(wy)}px`;
+  }
+
+  function startAmbientSparkles(playSweep) {
+    if (sparkleRafId !== null || phrases.length === 0) return;
+    positionFinaleWhisper();
+    if (reducedMotionQuery.matches) {
+      if (finaleWhisper) finaleWhisper.classList.add("visible");
+      return;
+    }
+    cacheCanvas.classList.add("breathing");
+
+    ambientSparkles = [];
+    lastSparkleTs = 0;
+    finaleElapsed = playSweep ? 0 : 99;
+    whisperShown = false;
+
+    if (!playSweep && finaleWhisper) {
+      finaleWhisper.classList.add("visible");
+      whisperShown = true;
+    }
+
+    // Half-resolution offscreen buffer masks the golden light sweep strictly to lit portrait words
+    if (playSweep) {
+      const sw = Math.max(1, Math.round(viewW * 0.5));
+      const sh = Math.max(1, Math.round(viewH * 0.5));
+      if (!sweepCanvas) sweepCanvas = document.createElement("canvas");
+      sweepCanvas.width = sw;
+      sweepCanvas.height = sh;
+      sweepCtx = sweepCanvas.getContext("2d");
+    }
+
+    const eyeLX = picRect.x + picRect.w * 0.58;
+    const eyeLY = picRect.y + picRect.h * 0.31;
+    const eyeRX = picRect.x + picRect.w * 0.72;
+    const eyeRY = picRect.y + picRect.h * 0.36;
+    const lipX  = picRect.x + picRect.w * 0.62;
+    const lipY  = picRect.y + picRect.h * 0.66;
+
+    function pickBrightPhrase() {
+      for (let t = 0; t < 16; t++) {
+        const cand = phrases[(Math.random() * phrases.length) | 0];
+        if (cand && cand.heroRgb && Math.max(cand.heroRgb[0], cand.heroRgb[1], cand.heroRgb[2]) > 140) {
+          return cand;
+        }
+      }
+      return phrases[(Math.random() * phrases.length) | 0];
+    }
+
+    function sparkleTick(ts) {
+      if (!assemblyDone || document.hidden) {
+        sparkleRafId = requestAnimationFrame(sparkleTick);
+        lastSparkleTs = ts;
+        return;
+      }
+      const dt = lastSparkleTs ? Math.min(0.08, Math.max(0, (ts - lastSparkleTs) / 1000)) : 0.016;
+      lastSparkleTs = ts;
+      finaleElapsed += dt;
+
+      // Softly fade in the whispered "I love you" glow below her smile at ~1.8s into finale
+      if (!whisperShown && finaleElapsed >= 1.8) {
+        whisperShown = true;
+        if (finaleWhisper) finaleWhisper.classList.add("visible");
+      }
+
+      // Reveal the sincere closing note veil ~4.2s after portrait completes
+      if (!noteDismissed && finaleElapsed >= 4.2) {
+        if (noteStep < 1) {
+          noteStep = 1;
+          noteOpen = true;
+          hideHoverImmediate();
+          if (noteOverlay) noteOverlay.classList.add("visible");
+        }
+        if (noteStep < 2 && finaleElapsed >= 4.9) {
+          noteStep = 2;
+          if (noteLine1) noteLine1.classList.add("shown");
+        }
+        if (noteStep < 3 && finaleElapsed >= 6.6) {
+          noteStep = 3;
+          if (noteLine2) noteLine2.classList.add("shown");
+        }
+        if (noteStep < 4 && finaleElapsed >= 8.6) {
+          noteStep = 4;
+          if (noteLine3) noteLine3.classList.add("shown");
+        }
+        if (noteStep < 5 && finaleElapsed >= 9.6) {
+          noteStep = 5;
+          noteCanDismiss = true;
+        }
+        if (noteStep < 6 && finaleElapsed >= 11.2) {
+          noteStep = 6;
+          if (noteCue) noteCue.classList.add("shown");
+        }
+      }
+
+      const inSweepPhase = finaleElapsed < 3.5;
+
+      if (inSweepPhase) {
+        overlayCtx.clearRect(0, 0, viewW, viewH);
+
+        // Act A: Dawn golden-warm diagonal light sweep across ONLY her lit portrait words (0.0 -> 2.7s)
+        if (finaleElapsed < 2.7 && sweepCanvas && sweepCtx && finalCanvas) {
+          const sp = finaleElapsed / 2.7;
+          const sw = sweepCanvas.width;
+          const sh = sweepCanvas.height;
+          const se = 0.5 - 0.5 * Math.cos(Math.PI * sp);
+          const bandX = (-0.38 + se * 1.76) * sw;
+          const bandW = sw * 0.34;
+          const tilt = sh * 0.24;
+
+          sweepCtx.globalCompositeOperation = "source-over";
+          sweepCtx.clearRect(0, 0, sw, sh);
+          sweepCtx.drawImage(finalCanvas, 0, 0, sw, sh);
+
+          // Mask strictly with a soft warm diagonal band (black + black stays 100% pure #000)
+          sweepCtx.globalCompositeOperation = "destination-in";
+          const g = sweepCtx.createLinearGradient(bandX - bandW, -tilt * 0.2, bandX + bandW, sh + tilt * 0.2);
+          const peakA = Math.sin(sp * Math.PI) * 0.62;
+          g.addColorStop(0.0, "rgba(255,226,198,0)");
+          g.addColorStop(0.5, `rgba(255,232,206,${peakA.toFixed(3)})`);
+          g.addColorStop(1.0, "rgba(255,226,198,0)");
+          sweepCtx.fillStyle = g;
+          sweepCtx.fillRect(0, 0, sw, sh);
+          sweepCtx.globalCompositeOperation = "source-over";
+
+          overlayCtx.globalCompositeOperation = "lighter";
+          overlayCtx.drawImage(sweepCanvas, 0, 0, viewW, viewH);
+          overlayCtx.globalCompositeOperation = "source-over";
+        }
+
+        // Act B: Delicate warm shimmer pulse across her eyes & smile (0.9 -> 3.4s)
+        if (finaleElapsed >= 0.9 && finaleElapsed <= 3.4 && sparkSprite) {
+          const ep = (finaleElapsed - 0.9) / 2.5;
+          const ea = Math.sin(ep * Math.PI) * 0.26;
+          const rEye = Math.max(22, picRect.h * 0.09);
+          const rLip = Math.max(28, picRect.h * 0.11);
+          overlayCtx.globalCompositeOperation = "lighter";
+          overlayCtx.globalAlpha = ea;
+          overlayCtx.drawImage(sparkSprite, eyeLX - rEye, eyeLY - rEye, rEye * 2, rEye * 2);
+          overlayCtx.drawImage(sparkSprite, eyeRX - rEye, eyeRY - rEye, rEye * 2, rEye * 2);
+          overlayCtx.globalAlpha = ea * 0.9;
+          overlayCtx.drawImage(sparkSprite, lipX - rLip, lipY - rLip, rLip * 2, rLip * 2);
+          overlayCtx.globalAlpha = 1;
+          overlayCtx.globalCompositeOperation = "source-over";
+        }
+
+        // Keep hover crisp if the user immediately hovers during the sweep
+        if (hoveredPhrase) {
+          drawHoverGlow(hoveredPhrase);
+        }
+      } else {
+        // Clear previous sparkle spots cleanly (never touch hovered phrase!)
+        for (let i = 0; i < ambientSparkles.length; i++) {
+          const sp = ambientSparkles[i];
+          const r = Math.ceil(sp.r + 3);
+          if (hoverDirtyRect &&
+              sp.x + r >= hoverDirtyRect.x && sp.x - r <= hoverDirtyRect.x + hoverDirtyRect.w &&
+              sp.y + r >= hoverDirtyRect.y && sp.y - r <= hoverDirtyRect.y + hoverDirtyRect.h) {
+            continue;
+          }
+          overlayCtx.clearRect(sp.x - r, sp.y - r, r * 2, r * 2);
+        }
+        // One-time cleanup right as the sweep phase hands off to gentle twinkles
+        if (finaleElapsed - dt < 3.5) {
+          overlayCtx.clearRect(0, 0, viewW, viewH);
+          if (hoveredPhrase) drawHoverGlow(hoveredPhrase);
+        }
+      }
+
+      // Continuous whisper-soft living twinkle across 2–3 random bright phrases
+      if (ambientSparkles.length < 3 && Math.random() < dt * 1.4) {
+        const ph = pickBrightPhrase();
+        if (ph) {
+          ambientSparkles.push({
+            x: ph.centerX,
+            y: ph.centerY,
+            r: 8 + Math.random() * 8,
+            age: 0,
+            dur: 1.8 + Math.random() * 0.9
+          });
+        }
+      }
+
+      overlayCtx.globalCompositeOperation = "lighter";
+      for (let i = ambientSparkles.length - 1; i >= 0; i--) {
+        const sp = ambientSparkles[i];
+        sp.age += dt;
+        if (sp.age >= sp.dur) {
+          ambientSparkles.splice(i, 1);
+          continue;
+        }
+        if (hoverDirtyRect &&
+            sp.x + sp.r >= hoverDirtyRect.x && sp.x - sp.r <= hoverDirtyRect.x + hoverDirtyRect.w &&
+            sp.y + sp.r >= hoverDirtyRect.y && sp.y - sp.r <= hoverDirtyRect.y + hoverDirtyRect.h) {
+          continue;
+        }
+        const a = Math.sin((sp.age / sp.dur) * Math.PI) * 0.34;
+        if (sparkSprite) {
+          overlayCtx.globalAlpha = a;
+          overlayCtx.drawImage(sparkSprite, sp.x - sp.r, sp.y - sp.r, sp.r * 2, sp.r * 2);
+        }
+      }
+      overlayCtx.globalAlpha = 1;
+      overlayCtx.globalCompositeOperation = "source-over";
+
+      sparkleRafId = requestAnimationFrame(sparkleTick);
+    }
+
+    sparkleRafId = requestAnimationFrame(sparkleTick);
+  }
+
+  function resetNoteState() {
+    noteStep = 0;
+    noteOpen = false;
+    noteDismissed = false;
+    noteCanDismiss = false;
+    if (noteOverlay) {
+      noteOverlay.classList.remove("visible", "dismissed");
+    }
+    if (noteLine1) noteLine1.classList.remove("shown");
+    if (noteLine2) noteLine2.classList.remove("shown");
+    if (noteLine3) noteLine3.classList.remove("shown");
+    if (noteCue) noteCue.classList.remove("shown");
+  }
+
+  function dismissClosingNote() {
+    if (!noteOpen || !noteCanDismiss || noteDismissed) return;
+    noteDismissed = true;
+    noteOpen = false;
+    if (noteOverlay) {
+      noteOverlay.classList.remove("visible");
+      noteOverlay.classList.add("dismissed");
+    }
+  }
+
+  if (noteOverlay) {
+    noteOverlay.addEventListener("pointerdown", dismissClosingNote);
+    noteOverlay.addEventListener("click", dismissClosingNote);
+  }
+
+  function startAnimation() {
+    stopLoop();
+    hideHoverImmediate();
+    resetNoteState();
+    cacheCanvas.classList.remove("breathing");
+    if (finaleWhisper) finaleWhisper.classList.remove("visible");
+    assemblyDone = false;
+    activeStartIdx = 0;
+    elapsed = 0;
+    lastFrameTs = 0;
+    firstFrameRendered = false;
+    cacheCtx.globalCompositeOperation = "source-over";
+    cacheCtx.fillStyle = "#000";
+    cacheCtx.fillRect(0, 0, viewW, viewH);
+    overlayCtx.clearRect(0, 0, viewW, viewH);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function getLiveAudioElapsed() {
+    if (usingWebAudio && audioCtx && audioCtx.state === "running") {
+      return Math.max(0, audioCtx.currentTime - audioStartCtxTime);
+    }
+    if (fallbackAudioActive && bgAudio && !bgAudio.paused && !bgAudio.ended) {
+      return Math.max(0, bgAudio.currentTime - MUSIC_START_SECONDS);
+    }
+    return -1;
+  }
+
+  function tick(ts) {
+    if (!firstFrameRendered) {
+      firstFrameRendered = true;
+      lastFrameTs = ts;
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+
+    const dt = Math.min(0.1, Math.max(0, (ts - lastFrameTs) / 1000));
+    lastFrameTs = ts;
+    elapsed += dt;
+
+    // Lock animation clock directly to hardware audio playback clock (zero drift)
+    const audioElapsed = getLiveAudioElapsed();
+    if (audioElapsed >= 0 && (audioElapsed > elapsed || elapsed - audioElapsed > 0.2)) {
+      elapsed = audioElapsed;
+    }
+
+    // Real-time vocal-band beat pulse from Web Audio AnalyserNode (0 allocations)
+    beatPulse *= 0.86;
+    if (audioAnalyser && freqBins) {
+      audioAnalyser.getByteFrequencyData(freqBins);
+      let sum = 0;
+      for (let b = 4; b <= 28; b++) sum += freqBins[b];
+      const energy = sum / (25 * 255);
+      const rise = energy - prevVocalEnergy;
+      prevVocalEnergy = energy * 0.72 + prevVocalEnergy * 0.28;
+      if (rise > 0.032) {
+        beatPulse = Math.min(1, beatPulse + rise * 7.5);
+      }
+    }
+
+    overlayCtx.clearRect(0, 0, viewW, viewH);
+    const reduceMotion = reducedMotionQuery.matches;
+    const total = animQueue.length;
+
+    while (activeStartIdx < total && animQueue[activeStartIdx].landed) {
+      activeStartIdx++;
+    }
+
+    let stampedAny = false;
+    let sparksThisFrame = 0;
+    for (let i = activeStartIdx; i < total; i++) {
+      const p = animQueue[i];
+      if (p.startTime > elapsed) break;
+      if (p.landed) continue;
+
+      const t = elapsed - p.startTime;
+      const raw = t / p.duration;
+      if (raw >= 1) {
+        stampPhraseToCache(p);
+        stampedAny = true;
+        if (!reduceMotion && (p.isHero || (sparksThisFrame < 2 && Math.random() < 0.22))) {
+          spawnSpark(p.centerX, p.centerY, p.isHero ? 36 : 12 + Math.random() * 8, p.isHero ? 0.52 : 0.26);
+          sparksThisFrame++;
+        }
+        continue;
+      }
+
+      if (reduceMotion) {
+        const meta = flightMeta[p.langIdx];
+        const atlas = flightAtlases[p.paletteIdx];
+        if (meta && atlas) {
+          overlayCtx.globalAlpha = smoothstep(0, 1, raw);
+          const fs = p.fontSize;
+          overlayCtx.drawImage(
+            atlas,
+            meta.sx, meta.sy, meta.sw, meta.sh,
+            p.centerX + meta.offXNorm * fs,
+            p.centerY + meta.offYNorm * fs,
+            meta.wNorm * fs,
+            meta.hNorm * fs
+          );
+        }
+      } else if (p.heroType === 1) {
+        // English Hero: Cormorant Garamond italic optical zoom OUT of sculpted 'o' + echo trail
+        const split = 0.58;
+        if (raw < split) {
+          const u1 = raw / split;
+          const p1 = 0.5 - 0.5 * Math.cos(Math.PI * u1);
+          const fs = p.startFontSize * Math.pow(p.midFontSize / p.startFontSize, p1);
+          const anchorX = viewW * 0.5;
+          const anchorY = viewH * 0.5 + (p.startY - viewH * 0.5) * p1;
+          const shiftX = (p.wordCenterOffset * (fs / HERO_BASE_FS)) * p1;
+          overlayCtx.globalAlpha = smoothstep(0, 0.14, raw);
+          drawHeroEnglishOZoom(overlayCtx, p, anchorX + shiftX, anchorY, fs, 0.35, p1, 0.22 * (1 - u1 * 0.4));
+        } else {
+          const p2 = (raw - split) / (1 - split);
+          const k = 2.6;
+          const projNorm = (1 / (1 + k * p2) - 1 / (1 + k)) / (1 - 1 / (1 + k));
+          const fs = p.fontSize + (p.midFontSize - p.fontSize) * projNorm;
+          const x = p.centerX + (p.startX - p.centerX) * projNorm;
+          const y = p.centerY + (p.startY - p.centerY) * projNorm;
+          overlayCtx.globalAlpha = 1;
+          overlayCtx.save();
+          overlayCtx.shadowColor = "rgba(255,224,198,0.48)";
+          overlayCtx.shadowBlur = 18 * projNorm;
+          overlayCtx.font = displayFontSpec("English", p.text, p.stack, fs);
+          overlayCtx.direction = "ltr";
+          overlayCtx.textAlign = "center";
+          overlayCtx.textBaseline = "alphabetic";
+          overlayCtx.fillStyle = `rgb(${p.heroRgb[0]},${p.heroRgb[1]},${p.heroRgb[2]})`;
+          overlayCtx.fillText(p.text, x, y + fs * 0.34);
+          overlayCtx.restore();
+        }
+      } else if (p.heroType === 2) {
+        // Hindi Hero: Tiro Devanagari Hindi reverse-Marvel 3D recession with subtle glow & echo
+        const k = 2.6;
+        const projNorm = (1 / (1 + k * Math.pow(raw, 1.05)) - 1 / (1 + k)) / (1 - 1 / (1 + k));
+        const fs = p.fontSize + (p.startFontSize - p.fontSize) * projNorm;
+        const x = p.centerX + (p.startX - p.centerX) * projNorm;
+        const y = p.centerY + (p.startY - p.centerY) * projNorm;
+        overlayCtx.globalAlpha = smoothstep(0, 0.14, raw);
+        overlayCtx.save();
+        overlayCtx.font = displayFontSpec("Hindi", p.text, p.stack, fs);
+        overlayCtx.direction = "ltr";
+        overlayCtx.textAlign = "center";
+        overlayCtx.textBaseline = "alphabetic";
+        overlayCtx.fillStyle = `rgb(${p.heroRgb[0]},${p.heroRgb[1]},${p.heroRgb[2]})`;
+        if (projNorm > 0.2) {
+          overlayCtx.save();
+          overlayCtx.globalAlpha *= 0.2 * projNorm;
+          overlayCtx.font = displayFontSpec("Hindi", p.text, p.stack, fs * 1.08);
+          overlayCtx.fillText(p.text, x, y + fs * 1.08 * 0.34);
+          overlayCtx.restore();
+        }
+        overlayCtx.shadowColor = "rgba(255,214,190,0.45)";
+        overlayCtx.shadowBlur = 18 * projNorm;
+        overlayCtx.fillText(p.text, x, y + fs * 0.34);
+        overlayCtx.restore();
+      } else {
+        // Wave phrases: pure GPU texture blits from pre-tinted serif flight atlases + beat pulse
+        const k = 3.4;
+        const projNorm = (1 / (1 + k * raw) - 1 / (1 + k)) / (1 - 1 / (1 + k));
+        const pulseScale = 1 + beatPulse * 0.12 * projNorm;
+        const fs = (p.fontSize + (p.startFontSize - p.fontSize) * projNorm) * pulseScale;
+        const x = p.centerX + (p.startX - p.centerX) * projNorm;
+        const y = p.centerY + (p.startY - p.centerY) * projNorm;
+        if (y + fs * 1.1 < -12 || y - fs * 1.1 > viewH + 12) continue;
+
+        const meta = flightMeta[p.langIdx];
+        const atlas = flightAtlases[p.paletteIdx];
+        if (!meta || !atlas) continue;
+
+        overlayCtx.globalAlpha = Math.min(1, smoothstep(0, 0.16, raw) * (1 + beatPulse * 0.16));
+        overlayCtx.drawImage(
+          atlas,
+          meta.sx, meta.sy, meta.sw, meta.sh,
+          x + meta.offXNorm * fs,
+          y + meta.offYNorm * fs,
+          meta.wNorm * fs,
+          meta.hNorm * fs
+        );
+      }
+    }
+
+    if (stampedAny) {
+      cacheCtx.globalCompositeOperation = "source-over";
+    }
+
+    // Render soft additive landing kiss sparks (pre-baked radial glow sprite)
+    if (sparkPool.length > 0 && sparkSprite) {
+      overlayCtx.globalCompositeOperation = "lighter";
+      for (let i = sparkPool.length - 1; i >= 0; i--) {
+        const sp = sparkPool[i];
+        sp.age += dt;
+        if (sp.age >= sp.dur) {
+          sparkPool.splice(i, 1);
+          continue;
+        }
+        const pr = sp.age / sp.dur;
+        const rad = sp.maxR * (0.35 + 0.65 * easeOutCubic(pr));
+        overlayCtx.globalAlpha = (1 - pr) * 0.52;
+        overlayCtx.drawImage(sparkSprite, sp.x - rad, sp.y - rad, rad * 2, rad * 2);
+      }
+      overlayCtx.globalCompositeOperation = "source-over";
+    }
+
+    overlayCtx.globalAlpha = 1;
+
+    while (activeStartIdx < total && animQueue[activeStartIdx].landed) {
+      activeStartIdx++;
+    }
+
+    if (activeStartIdx >= total && sparkPool.length === 0) {
+      cacheCtx.globalCompositeOperation = "source-over";
+      cacheCtx.drawImage(finalCanvas, 0, 0, viewW, viewH);
+      overlayCtx.clearRect(0, 0, viewW, viewH);
+      rafId = null;
+      assemblyDone = true;
+      startAmbientSparkles(true);
+      return;
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // =========================================================================
+  // HOVER (MOUSE) & TAP (TOUCH) — SINGLE PHRASE ONLY (crisp enlarged vector)
+  // =========================================================================
+  function hitTest(clientX, clientY) {
+    if (!assemblyDone || rows.length === 0) return null;
+    if (clientX < picRect.x || clientX > picRect.x + picRect.w) return null;
+    const rIdx = Math.floor((clientY - rowsStartY) / rowHeight);
+    if (rIdx < 0 || rIdx >= rows.length) return null;
+    const list = rows[rIdx].phrases;
+    let lo = 0;
+    let hi = list.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const p = list[mid];
+      if (clientX < p.xLeft) {
+        hi = mid - 1;
+      } else if (clientX > p.xRight) {
+        lo = mid + 1;
+      } else {
+        return p;
+      }
+    }
+    return null;
+  }
+
+  function clearHoverGlow() {
+    if (hoverDirtyRect) {
+      overlayCtx.clearRect(
+        hoverDirtyRect.x,
+        hoverDirtyRect.y,
+        hoverDirtyRect.w,
+        hoverDirtyRect.h
+      );
+      hoverDirtyRect = null;
+    }
+  }
+
+  function drawHoverGlow(p) {
+    clearHoverGlow();
+    const hoverFS = p.fontSize * HOVER_SCALE * (p.lang === "English" ? 1.18 : 1.0);
+    const pad = 28;
+
+    overlayCtx.save();
+    overlayCtx.font = displayFontSpec(p.lang, p.text, p.stack, hoverFS);
+    overlayCtx.direction = p.isRtl ? "rtl" : "ltr";
+    overlayCtx.textAlign = "center";
+    overlayCtx.textBaseline = "alphabetic";
+    const scaledW = Math.max(p.width * HOVER_SCALE, overlayCtx.measureText(p.text).width || 24);
+    const scaledH = hoverFS * 1.48;
+
+    const pillX = p.centerX - scaledW * 0.5 - 8;
+    const pillY = p.centerY - scaledH * 0.5;
+    const pillW = scaledW + 16;
+    const pillH = scaledH;
+
+    overlayCtx.fillStyle = "rgba(0,0,0,0.82)";
+    overlayCtx.beginPath();
+    if (overlayCtx.roundRect) {
+      overlayCtx.roundRect(pillX, pillY, pillW, pillH, 5);
+    } else {
+      overlayCtx.rect(pillX, pillY, pillW, pillH);
+    }
+    overlayCtx.fill();
+
+    // Crisp editorial serif/script magnified phrase with soft colored glow
+    const grad = overlayCtx.createLinearGradient(p.centerX - scaledW * 0.5, 0, p.centerX + scaledW * 0.5, 0);
+    const stops = p.stops;
+    for (let s = 0; s < stops.length; s++) {
+      const st = stops[s];
+      if (st.rgb === null) {
+        grad.addColorStop(st.frac, st.css);
+      } else {
+        const br = Math.round(st.rgb[0] + (255 - st.rgb[0]) * 0.34);
+        const bg = Math.round(st.rgb[1] + (255 - st.rgb[1]) * 0.34);
+        const bb = Math.round(st.rgb[2] + (255 - st.rgb[2]) * 0.34);
+        grad.addColorStop(st.frac, `rgba(${br},${bg},${bb},${st.alpha.toFixed(3)})`);
+      }
+    }
+    overlayCtx.fillStyle = grad;
+    overlayCtx.shadowColor = p.glowCss;
+    overlayCtx.shadowBlur = 14;
+    overlayCtx.fillText(p.text, p.centerX, p.centerY + hoverFS * 0.32);
+    overlayCtx.shadowBlur = 5;
+    overlayCtx.fillText(p.text, p.centerX, p.centerY + hoverFS * 0.32);
+    overlayCtx.restore();
+
+    hoverDirtyRect = {
+      x: Math.floor(pillX - pad),
+      y: Math.floor(pillY - pad),
+      w: Math.ceil(pillW + pad * 2),
+      h: Math.ceil(pillH + pad * 2)
+    };
+  }
+
+  function showLabelFor(p) {
+    langLabel.textContent = p.lang;
+    langLabel.style.color = p.colorCss;
+    langLabel.style.borderColor = p.borderCss;
+
+    const labelW = langLabel.offsetWidth || 60;
+    const labelH = langLabel.offsetHeight || 26;
+    const edgePad = 8;
+    const enlargedHalfH = p.fontSize * HOVER_SCALE * 0.72;
+
+    let left = p.centerX - labelW * 0.5;
+    left = clamp(left, edgePad, Math.max(edgePad, viewW - labelW - edgePad));
+
+    let top = p.centerY - enlargedHalfH - labelH - 8;
+    let originY = "bottom";
+    if (top < edgePad) {
+      top = Math.min(viewH - labelH - edgePad, p.centerY + enlargedHalfH + 8);
+      originY = "top";
+    }
+    const originX = clamp(((p.centerX - left) / Math.max(1, labelW)) * 100, 10, 90);
+    langLabel.style.transformOrigin = `${originX.toFixed(1)}% ${originY}`;
+    langLabel.style.left = `${Math.round(left)}px`;
+    langLabel.style.top = `${Math.round(top)}px`;
+    langLabel.classList.add("visible");
+  }
+
+  function setHoveredPhrase(p) {
+    if (p === hoveredPhrase) return;
+    hoveredPhrase = p;
+    if (!p) {
+      clearHoverGlow();
+      langLabel.classList.remove("visible");
+      return;
+    }
+    drawHoverGlow(p);
+    showLabelFor(p);
+  }
+
+  function hideHoverImmediate() {
+    hoveredPhrase = null;
+    clearHoverGlow();
+    langLabel.classList.remove("visible");
+  }
+
+  overlayCanvas.addEventListener("pointermove", (e) => {
+    if (!assemblyDone || noteOpen || e.pointerType === "touch") return;
+    setHoveredPhrase(hitTest(e.clientX, e.clientY));
+  });
+
+  overlayCanvas.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "touch") {
+      setHoveredPhrase(null);
+    }
+  });
+
+  overlayCanvas.addEventListener("pointerdown", (e) => {
+    if (!assemblyDone || noteOpen || e.pointerType !== "touch") return;
+    const hit = hitTest(e.clientX, e.clientY);
+    setHoveredPhrase(hit);
+  });
+
+  // Prevent browser pinch-zoom shortcut on trackpads
+  window.addEventListener("wheel", (e) => {
+    if (e.ctrlKey) e.preventDefault();
+  }, { passive: false });
+
+  // =========================================================================
+  // MOBILE ROTATE GATE, ENTRY TAP & RESIZE HANDLING
+  // =========================================================================
+  function isTouchPortrait() {
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const touchCapable = coarse || (navigator.maxTouchPoints > 0 && Math.min(window.innerWidth, window.innerHeight) < 900);
+    return touchCapable && window.innerHeight > window.innerWidth;
+  }
+
+  function updatePreStartGates() {
+    if (started) {
+      rotateGate.classList.remove("active");
+      entryGate.classList.add("hidden");
+      return;
+    }
+    if (isTouchPortrait()) {
+      rotateGate.classList.add("active");
+      entryGate.classList.add("hidden");
+    } else {
+      rotateGate.classList.remove("active");
+      if (assetsReady) {
+        entryGate.classList.remove("hidden");
+      }
+    }
+  }
+
+  // =========================================================================
+  // VOCAL-FOCUS WEB AUDIO DSP (works on file:// & HTTPS via music.js data URI)
+  // Reduces loud bass/backing music and brings centered "I love you" vocal forward.
+  // =========================================================================
+  function decodeDataUriToArrayBuffer(dataUri) {
+    const comma = dataUri.indexOf(",");
+    const b64 = comma >= 0 ? dataUri.slice(comma + 1) : dataUri;
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return bytes.buffer;
+  }
+
+  function ensureAudioContext() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function startFallbackElementAudio() {
+    usingWebAudio = false;
+    fallbackAudioActive = false;
+    if (!bgAudio) return;
+    if (typeof window.MUSIC_DATA_URI === "string" && window.MUSIC_DATA_URI.startsWith("data:")) {
+      bgAudio.src = window.MUSIC_DATA_URI;
+    }
+    try { bgAudio.currentTime = MUSIC_START_SECONDS; } catch (_) {}
+    bgAudio.volume = 0.88;
+    const p = bgAudio.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => { fallbackAudioActive = true; }).catch(() => {});
+    } else {
+      fallbackAudioActive = true;
+    }
+  }
+
+  function playBufferWithVocalFocus(ctx, buffer) {
+    if (musicSourceNode) {
+      try { musicSourceNode.stop(); } catch (_) {}
+      musicSourceNode = null;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+
+    // 1) Aggressive vocal-isolation EQ: steep 24 dB/oct bandpass around human voice
+    //    (cuts booming kick/bass below 340 Hz and harsh guitar/cymbal wash above 4.8 kHz)
+    const hp1 = ctx.createBiquadFilter();
+    hp1.type = "highpass";
+    hp1.frequency.value = 340;
+    hp1.Q.value = 0.707;
+
+    const hp2 = ctx.createBiquadFilter();
+    hp2.type = "highpass";
+    hp2.frequency.value = 340;
+    hp2.Q.value = 0.707;
+
+    const lowShelf = ctx.createBiquadFilter();
+    lowShelf.type = "lowshelf";
+    lowShelf.frequency.value = 540;
+    lowShelf.gain.value = -11.5;
+
+    const vocalWarm = ctx.createBiquadFilter();
+    vocalWarm.type = "peaking";
+    vocalWarm.frequency.value = 1000;
+    vocalWarm.Q.value = 1.25;
+    vocalWarm.gain.value = 4.0;
+
+    const vocalMid = ctx.createBiquadFilter();
+    vocalMid.type = "peaking";
+    vocalMid.frequency.value = 1950;
+    vocalMid.Q.value = 1.05;
+    vocalMid.gain.value = 9.5;
+
+    const vocalAir = ctx.createBiquadFilter();
+    vocalAir.type = "peaking";
+    vocalAir.frequency.value = 3100;
+    vocalAir.Q.value = 1.35;
+    vocalAir.gain.value = 6.5;
+
+    const highShelf = ctx.createBiquadFilter();
+    highShelf.type = "highshelf";
+    highShelf.frequency.value = 4200;
+    highShelf.gain.value = -10.0;
+
+    const lp1 = ctx.createBiquadFilter();
+    lp1.type = "lowpass";
+    lp1.frequency.value = 4800;
+    lp1.Q.value = 0.707;
+
+    const lp2 = ctx.createBiquadFilter();
+    lp2.type = "lowpass";
+    lp2.frequency.value = 4800;
+    lp2.Q.value = 0.707;
+
+    // 2) Aggressive Mid-Side center extraction: duck wide stereo BGM by -30 dB
+    //    so dead-center "love you" words stand clearly out in front
+    const splitter = ctx.createChannelSplitter(2);
+    const merger = ctx.createChannelMerger(2);
+
+    const gLL = ctx.createGain();
+    const gRL = ctx.createGain();
+    const gLR = ctx.createGain();
+    const gRR = ctx.createGain();
+    const midGain = 0.5 * (1 + MUSIC_SIDE_LEVEL);
+    const sideGain = 0.5 * (1 - MUSIC_SIDE_LEVEL);
+    gLL.gain.value = midGain;
+    gRL.gain.value = sideGain;
+    gLR.gain.value = sideGain;
+    gRR.gain.value = midGain;
+
+    // 3) Safety-only limiter (no heavy compression pumping the BGM back up)
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -2;
+    comp.knee.value = 4;
+    comp.ratio.value = 12;
+    comp.attack.value = 0.003;
+    comp.release.value = 0.10;
+
+    // Smooth S-curve cosine fade-in & long dreamy fade-out
+    const master = ctx.createGain();
+    const now = ctx.currentTime;
+    const playDur = Math.max(0.5, buffer.duration - MUSIC_START_SECONDS);
+    const peakGain = 0.98;
+    const fadeInDur = Math.min(MUSIC_FADE_IN_S, playDur * 0.35);
+    const fadeOutDur = Math.min(MUSIC_FADE_OUT_S, playDur * 0.45);
+    const curveSteps = 32;
+    const inCurve = new Float32Array(curveSteps);
+    const outCurve = new Float32Array(curveSteps);
+    for (let i = 0; i < curveSteps; i++) {
+      const t = i / (curveSteps - 1);
+      inCurve[i] = Math.max(0.0001, peakGain * (0.5 - 0.5 * Math.cos(Math.PI * t)));
+      outCurve[i] = Math.max(0.0001, peakGain * (0.5 + 0.5 * Math.cos(Math.PI * t)));
+    }
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.setValueCurveAtTime(inCurve, now + 0.002, fadeInDur);
+    // AudioParam automatically holds the final curve value (peakGain) until fade-out begins
+    const fadeOutStart = now + Math.max(fadeInDur + 0.05, playDur - fadeOutDur);
+    master.gain.setValueCurveAtTime(outCurve, fadeOutStart, fadeOutDur);
+
+    src.connect(hp1);
+    hp1.connect(hp2);
+    hp2.connect(lowShelf);
+    lowShelf.connect(vocalWarm);
+    vocalWarm.connect(vocalMid);
+    vocalMid.connect(vocalAir);
+    vocalAir.connect(highShelf);
+    highShelf.connect(lp1);
+    lp1.connect(lp2);
+
+    if (buffer.numberOfChannels >= 2) {
+      lp2.connect(splitter);
+      splitter.connect(gLL, 0);
+      splitter.connect(gRL, 1);
+      splitter.connect(gLR, 0);
+      splitter.connect(gRR, 1);
+      gLL.connect(merger, 0, 0);
+      gRL.connect(merger, 0, 0);
+      gLR.connect(merger, 0, 1);
+      gRR.connect(merger, 0, 1);
+      merger.connect(comp);
+    } else {
+      lp2.connect(comp);
+    }
+
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.78;
+    audioAnalyser = analyser;
+    freqBins = new Uint8Array(analyser.frequencyBinCount);
+    prevVocalEnergy = 0;
+    beatPulse = 0;
+
+    comp.connect(analyser);
+    analyser.connect(master);
+    master.connect(ctx.destination);
+
+    musicSourceNode = src;
+    musicGainNode = master;
+    audioStartCtxTime = now;
+    usingWebAudio = true;
+    fallbackAudioActive = false;
+    src.start(now, MUSIC_START_SECONDS);
+  }
+
+  function startAudioAtCue() {
+    usingWebAudio = false;
+    fallbackAudioActive = false;
+
+    const uri = typeof window.MUSIC_DATA_URI === "string" ? window.MUSIC_DATA_URI.trim() : "";
+    if (!uri) {
+      startFallbackElementAudio();
+      return;
+    }
+
+    const ctx = ensureAudioContext();
+    if (!ctx) {
+      startFallbackElementAudio();
+      return;
+    }
+
+    if (decodedMusicBuffer) {
+      playBufferWithVocalFocus(ctx, decodedMusicBuffer);
+      return;
+    }
+
+    try {
+      const buf = decodeDataUriToArrayBuffer(uri);
+      ctx.decodeAudioData(buf).then((decoded) => {
+        decodedMusicBuffer = decoded;
+        if (started) {
+          playBufferWithVocalFocus(ctx, decoded);
+        }
+      }).catch(() => {
+        startFallbackElementAudio();
+      });
+    } catch (_) {
+      startFallbackElementAudio();
+    }
+  }
+
+  let enteringFullscreen = false;
+
+  // Enter true browser fullscreen automatically on the heart tap, and wait until
+  // the viewport settles at its final fullscreen dimensions before starting hero/audio.
+  function enterFullscreenAndWait() {
+    return new Promise((resolve) => {
+      const el = document.documentElement;
+      const alreadyFull = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+
+      if (alreadyFull || typeof fn !== "function") {
+        resolve();
+        return;
+      }
+
+      let finished = false;
+      let stableFrames = 0;
+      let lastW = window.innerWidth;
+      let lastH = window.innerHeight;
+      let sawResizeOrFull = false;
+      const startTs = performance.now();
+
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(hardTimer);
+        document.removeEventListener("fullscreenchange", onFullChange);
+        document.removeEventListener("webkitfullscreenchange", onFullChange);
+        resolve();
+      };
+
+      const pollStable = () => {
+        if (finished) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (w !== lastW || h !== lastH) {
+          lastW = w;
+          lastH = h;
+          stableFrames = 0;
+          sawResizeOrFull = true;
+        } else {
+          stableFrames++;
+        }
+        const age = performance.now() - startTs;
+        const isFullNow = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        // Ready once fullscreen is active and dimensions held steady, or after a brief wait if browser declined
+        if ((isFullNow && stableFrames >= 5 && age >= 220) || (sawResizeOrFull && stableFrames >= 6 && age >= 350) || (!isFullNow && age >= 420)) {
+          done();
+          return;
+        }
+        requestAnimationFrame(pollStable);
+      };
+
+      const onFullChange = () => {
+        sawResizeOrFull = true;
+        stableFrames = 0;
+        if (document.fullscreenElement && screen.orientation && typeof screen.orientation.lock === "function") {
+          screen.orientation.lock("landscape").catch(() => {});
+        }
+      };
+
+      document.addEventListener("fullscreenchange", onFullChange);
+      document.addEventListener("webkitfullscreenchange", onFullChange);
+      const hardTimer = setTimeout(done, 900);
+
+      try {
+        const res = el.requestFullscreen
+          ? el.requestFullscreen({ navigationUI: "hide" })
+          : fn.call(el);
+        if (res && typeof res.then === "function") {
+          res.then(() => {
+            sawResizeOrFull = true;
+            if (screen.orientation && typeof screen.orientation.lock === "function") {
+              screen.orientation.lock("landscape").catch(() => {});
+            }
+          }).catch(() => {
+            // Browser refused/unsupported (e.g. iPhone Safari) -> start promptly
+            done();
+          });
+        }
+      } catch (_) {
+        done();
+        return;
+      }
+      requestAnimationFrame(pollStable);
+    });
+  }
+
+  function preloadDecodeMusic() {
+    const uri = typeof window.MUSIC_DATA_URI === "string" ? window.MUSIC_DATA_URI.trim() : "";
+    if (!uri || decodedMusicBuffer) return Promise.resolve();
+    const ctx = ensureAudioContext();
+    if (!ctx) return Promise.resolve();
+    try {
+      const buf = decodeDataUriToArrayBuffer(uri);
+      return ctx.decodeAudioData(buf).then((decoded) => {
+        decodedMusicBuffer = decoded;
+      }).catch(() => {});
+    } catch (_) {
+      return Promise.resolve();
+    }
+  }
+
+  function beginExperience() {
+    if (started || enteringFullscreen || !assetsReady || isTouchPortrait()) return;
+    enteringFullscreen = true;
+    started = true;
+    entryGate.classList.add("hidden");
+    rotateGate.classList.remove("active");
+
+    // Unlock audio context synchronously inside the tap gesture & decode while fullscreen settles
+    ensureAudioContext();
+    const decodeJob = preloadDecodeMusic();
+    const fsJob = enterFullscreenAndWait();
+
+    Promise.all([fsJob, decodeJob]).then(() => {
+      enteringFullscreen = false;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      lastViewportW = w;
+      lastViewportH = h;
+      if (!finalCanvas || viewW !== w || viewH !== h) {
+        buildScene();
+      }
+      // Guarantee frame 0 starts cleanly AFTER fullscreen settled so English "I love you" plays in full
+      startAudioAtCue();
+      startAnimation();
+    });
+  }
+
+  entryGate.addEventListener("pointerdown", beginExperience);
+  entryGate.addEventListener("click", beginExperience);
+
+  function handleResize() {
+    updatePreStartGates();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      updatePreStartGates();
+      if (!started || enteringFullscreen) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (w === lastViewportW && Math.abs(h - lastViewportH) < 2) return;
+      lastViewportW = w;
+      lastViewportH = h;
+      const wasDone = assemblyDone;
+      const keepElapsed = elapsed;
+      buildScene();
+      if (wasDone) {
+        renderAllLandedImmediate();
+      } else {
+        elapsed = keepElapsed;
+        activeStartIdx = 0;
+        cacheCtx.globalCompositeOperation = "source-over";
+        cacheCtx.fillStyle = "#000";
+        cacheCtx.fillRect(0, 0, viewW, viewH);
+        for (let i = 0; i < animQueue.length; i++) {
+          if (animQueue[i].startTime + animQueue[i].duration <= elapsed) {
+            stampPhraseToCache(animQueue[i]);
+          }
+        }
+        cacheCtx.globalCompositeOperation = "source-over";
+        if (rafId === null) {
+          lastFrameTs = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+    }, 200);
+  }
+
+  window.addEventListener("resize", handleResize);
+  window.addEventListener("orientationchange", handleResize);
+  if (window.matchMedia) {
+    const orientMq = window.matchMedia("(orientation: landscape)");
+    if (orientMq.addEventListener) {
+      orientMq.addEventListener("change", handleResize);
+    }
+  }
+
+  // =========================================================================
+  // BOOTSTRAP (preload photo, fonts, GPU flight atlases & final portrait)
+  // =========================================================================
+  updatePreStartGates();
+  buildSparkSprite();
+  Promise.all([loadPhotoSource(), waitForFonts()]).then(([img]) => {
+    sourceImage = img;
+    validLanguages = filterRenderableLanguages();
+    buildFlightAtlases();
+    // Pre-build scene & supersampled finalCanvas behind the breathing heart for instant 60 fps launch
+    if (!isTouchPortrait()) {
+      lastViewportW = window.innerWidth;
+      lastViewportH = window.innerHeight;
+      buildScene();
+    }
+    assetsReady = true;
+    updatePreStartGates();
+  });
+})();
+</script>
+</body>
+</html>
