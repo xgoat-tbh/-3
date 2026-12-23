@@ -276,11 +276,11 @@
   }
 
   #story-img-2 {
-    width: min(100vw, 177.778vh);
-    width: min(100vw, calc(100dvh * 1.77778));
-    aspect-ratio: 1600 / 900;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 84%, transparent 100%);
+    width: min(100vw, 56.25vh);
+    width: min(100vw, calc(100dvh * 0.5625));
+    aspect-ratio: 675 / 1200;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
   }
 
   .story-slide.ken-burns .story-img {
@@ -2472,14 +2472,14 @@
       heroHindiPhrase.duration = 2.25 * scaleTime;
     }
 
-    // Feature-first organic bloom: eyes & smile emerge first on act3_brown_cutout.jpg (675x1200)
+    // Feature-first organic bloom: eyes & smile emerge first on original her_cutout.jpg (1600x900)
     const rest = phrases.filter((p) => !heroSet.has(p));
-    const eyeLX = picRect.x + picRect.w * 0.41;
-    const eyeLY = picRect.y + picRect.h * 0.20;
-    const eyeRX = picRect.x + picRect.w * 0.70;
-    const eyeRY = picRect.y + picRect.h * 0.23;
-    const lipX  = picRect.x + picRect.w * 0.52;
-    const lipY  = picRect.y + picRect.h * 0.39;
+    const eyeLX = picRect.x + picRect.w * 0.58;
+    const eyeLY = picRect.y + picRect.h * 0.31;
+    const eyeRX = picRect.x + picRect.w * 0.72;
+    const eyeRY = picRect.y + picRect.h * 0.36;
+    const lipX  = picRect.x + picRect.w * 0.62;
+    const lipY  = picRect.y + picRect.h * 0.66;
     const normD = Math.max(1, Math.min(picRect.w, picRect.h));
 
     for (let i = 0; i < rest.length; i++) {
@@ -2589,9 +2589,9 @@
   // Whisper-soft living finish: 2–3 random bright phrases gently twinkle on #000
   function positionFinaleWhisper() {
     if (!finaleWhisper || !picRect.w || !picRect.h) return;
-    // Centered cleanly near the bottom of act3_brown_cutout.jpg, clear of chapter dots
-    const wx = picRect.x + picRect.w * 0.50;
-    const wy = Math.min(viewH - 58, picRect.y + picRect.h * 0.88);
+    // Gently nestled right of her gold collar beneath her smile, clear of chapter dots
+    const wx = picRect.x + picRect.w * 0.665;
+    const wy = Math.min(viewH - 58, picRect.y + picRect.h * 0.885);
     finaleWhisper.style.left = `${Math.round(wx)}px`;
     finaleWhisper.style.top = `${Math.round(wy)}px`;
   }
@@ -2625,12 +2625,12 @@
       sweepCtx = sweepCanvas.getContext("2d");
     }
 
-    const eyeLX = picRect.x + picRect.w * 0.41;
-    const eyeLY = picRect.y + picRect.h * 0.20;
-    const eyeRX = picRect.x + picRect.w * 0.70;
-    const eyeRY = picRect.y + picRect.h * 0.23;
-    const lipX  = picRect.x + picRect.w * 0.52;
-    const lipY  = picRect.y + picRect.h * 0.39;
+    const eyeLX = picRect.x + picRect.w * 0.58;
+    const eyeLY = picRect.y + picRect.h * 0.31;
+    const eyeRX = picRect.x + picRect.w * 0.72;
+    const eyeRY = picRect.y + picRect.h * 0.36;
+    const lipX  = picRect.x + picRect.w * 0.62;
+    const lipY  = picRect.y + picRect.h * 0.66;
 
     function pickBrightPhrase() {
       for (let t = 0; t < 16; t++) {
