@@ -344,7 +344,7 @@
   const MUSIC_START_SECONDS = 0.0;      // New music clip starts right from 0:00
   const MUSIC_FADE_IN_S     = 1.15;     // Soft cosine fade-in out of silence
   const MUSIC_FADE_OUT_S    = 3.2;      // Long dreamy cosine fade-out at the end
-  const MUSIC_SIDE_LEVEL    = 0.03;     // Aggressive mid-side ducking (-30 dB wide stereo BGM cut)
+  const MUSIC_SIDE_LEVEL    = 1.0;      // Full original stereo width (zero BGM/vocal degradation)
   const VIEWPORT_MARGIN     = 0;        // Full uncropped ratio touching the viewport edges
   const SHADOW_FLOOR        = 0.16;     // Subtle lift so dark hair curls show as dim brown/gray text
   const PHOTO_GAMMA         = 0.78;     // Lifts midtones to compensate for dark gaps between letters
@@ -2900,85 +2900,12 @@
     const src = ctx.createBufferSource();
     src.buffer = buffer;
 
-    // 1) Aggressive vocal-isolation EQ: steep 24 dB/oct bandpass around human voice
-    //    (cuts booming kick/bass below 340 Hz and harsh guitar/cymbal wash above 4.8 kHz)
-    const hp1 = ctx.createBiquadFilter();
-    hp1.type = "highpass";
-    hp1.frequency.value = 340;
-    hp1.Q.value = 0.707;
-
-    const hp2 = ctx.createBiquadFilter();
-    hp2.type = "highpass";
-    hp2.frequency.value = 340;
-    hp2.Q.value = 0.707;
-
-    const lowShelf = ctx.createBiquadFilter();
-    lowShelf.type = "lowshelf";
-    lowShelf.frequency.value = 540;
-    lowShelf.gain.value = -11.5;
-
-    const vocalWarm = ctx.createBiquadFilter();
-    vocalWarm.type = "peaking";
-    vocalWarm.frequency.value = 1000;
-    vocalWarm.Q.value = 1.25;
-    vocalWarm.gain.value = 4.0;
-
-    const vocalMid = ctx.createBiquadFilter();
-    vocalMid.type = "peaking";
-    vocalMid.frequency.value = 1950;
-    vocalMid.Q.value = 1.05;
-    vocalMid.gain.value = 9.5;
-
-    const vocalAir = ctx.createBiquadFilter();
-    vocalAir.type = "peaking";
-    vocalAir.frequency.value = 3100;
-    vocalAir.Q.value = 1.35;
-    vocalAir.gain.value = 6.5;
-
-    const highShelf = ctx.createBiquadFilter();
-    highShelf.type = "highshelf";
-    highShelf.frequency.value = 4200;
-    highShelf.gain.value = -10.0;
-
-    const lp1 = ctx.createBiquadFilter();
-    lp1.type = "lowpass";
-    lp1.frequency.value = 4800;
-    lp1.Q.value = 0.707;
-
-    const lp2 = ctx.createBiquadFilter();
-    lp2.type = "lowpass";
-    lp2.frequency.value = 4800;
-    lp2.Q.value = 0.707;
-
-    // 2) Aggressive Mid-Side center extraction: duck wide stereo BGM by -30 dB
-    //    so dead-center "love you" words stand clearly out in front
-    const splitter = ctx.createChannelSplitter(2);
-    const merger = ctx.createChannelMerger(2);
-
-    const gLL = ctx.createGain();
-    const gRL = ctx.createGain();
-    const gLR = ctx.createGain();
-    const gRR = ctx.createGain();
-    const midGain = 0.5 * (1 + MUSIC_SIDE_LEVEL);
-    const sideGain = 0.5 * (1 - MUSIC_SIDE_LEVEL);
-    gLL.gain.value = midGain;
-    gRL.gain.value = sideGain;
-    gLR.gain.value = sideGain;
-    gRR.gain.value = midGain;
-
-    // 3) Safety-only limiter (no heavy compression pumping the BGM back up)
-    const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -2;
-    comp.knee.value = 4;
-    comp.ratio.value = 12;
-    comp.attack.value = 0.003;
-    comp.release.value = 0.10;
-
-    // Smooth S-curve cosine fade-in & long dreamy fade-out
+    // Transparent full-bandwidth stereo playback (zero bandpass, EQ, or mid-side artifacts)
+    // Preserves 100% of the original audio warmth, air, and stereo clarity with smooth fades.
     const master = ctx.createGain();
     const now = ctx.currentTime;
     const playDur = Math.max(0.5, buffer.duration - MUSIC_START_SECONDS);
-    const peakGain = 0.98;
+    const peakGain = 0.96;
     const fadeInDur = Math.min(MUSIC_FADE_IN_S, playDur * 0.35);
     const fadeOutDur = Math.min(MUSIC_FADE_OUT_S, playDur * 0.45);
     const curveSteps = 32;
@@ -2991,34 +2918,9 @@
     }
     master.gain.setValueAtTime(0.0001, now);
     master.gain.setValueCurveAtTime(inCurve, now + 0.002, fadeInDur);
-    // AudioParam automatically holds the final curve value (peakGain) until fade-out begins
+    // AudioParam automatically holds peakGain until the cosine fade-out begins
     const fadeOutStart = now + Math.max(fadeInDur + 0.05, playDur - fadeOutDur);
     master.gain.setValueCurveAtTime(outCurve, fadeOutStart, fadeOutDur);
-
-    src.connect(hp1);
-    hp1.connect(hp2);
-    hp2.connect(lowShelf);
-    lowShelf.connect(vocalWarm);
-    vocalWarm.connect(vocalMid);
-    vocalMid.connect(vocalAir);
-    vocalAir.connect(highShelf);
-    highShelf.connect(lp1);
-    lp1.connect(lp2);
-
-    if (buffer.numberOfChannels >= 2) {
-      lp2.connect(splitter);
-      splitter.connect(gLL, 0);
-      splitter.connect(gRL, 1);
-      splitter.connect(gLR, 0);
-      splitter.connect(gRR, 1);
-      gLL.connect(merger, 0, 0);
-      gRL.connect(merger, 0, 0);
-      gLR.connect(merger, 0, 1);
-      gRR.connect(merger, 0, 1);
-      merger.connect(comp);
-    } else {
-      lp2.connect(comp);
-    }
 
     const analyser = ctx.createAnalyser();
     analyser.fftSize = 256;
@@ -3028,7 +2930,7 @@
     prevVocalEnergy = 0;
     beatPulse = 0;
 
-    comp.connect(analyser);
+    src.connect(analyser);
     analyser.connect(master);
     master.connect(ctx.destination);
 
