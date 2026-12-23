@@ -205,7 +205,188 @@
     100%      { transform: rotate(0deg); }
   }
 
-  /* Sincere closing note veil (appears ~4.2s after portrait completes) */
+  /* =========================================================================
+   * 3-ACT CINEMATIC STORY STAGE (Acts 1 & 2, plus chapter replay)
+   * Pure #000 canvas, warm ivory typography, zero pink/rose/red UI theme.
+   * ========================================================================= */
+  #story-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 16;
+    background: #000;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.72s ease, visibility 0ms linear 0.72s;
+  }
+
+  #story-stage.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.72s ease, visibility 0ms linear 0ms;
+  }
+
+  #story-dust {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .story-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1.15s ease, visibility 0ms linear 1.15s;
+  }
+
+  .story-slide.shown {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.15s ease, visibility 0ms linear 0ms;
+  }
+
+  .story-img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    transform: scale(1.06);
+    transition: transform 4.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  #story-img-1 {
+    width: min(100vw, 56.296vh);
+    width: min(100vw, calc(100dvh * 0.56296));
+    aspect-ratio: 608 / 1080;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
+  }
+
+  #story-img-2 {
+    width: min(100vw, 177.778vh);
+    width: min(100vw, calc(100dvh * 1.77778));
+    aspect-ratio: 1600 / 900;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 84%, transparent 100%);
+  }
+
+  .story-slide.ken-burns .story-img {
+    transform: scale(1.0);
+  }
+
+  .story-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.90) 0%,
+      rgba(0, 0, 0, 0.56) 24%,
+      rgba(0, 0, 0, 0.14) 44%,
+      rgba(0, 0, 0, 0) 64%
+    );
+  }
+
+  /* Delicate Act 2 long-distance arc connecting two softly glowing dots */
+  #distance-arc {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(128px, 21vh, 184px);
+    width: min(82vw, 390px);
+    height: auto;
+    z-index: 4;
+    transform: translateX(-50%);
+    pointer-events: none;
+    overflow: visible;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+
+  #distance-arc.shown {
+    opacity: 1;
+  }
+
+  .story-caption {
+    position: absolute;
+    left: 50%;
+    bottom: calc(clamp(44px, 7.6vh, 72px) + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: min(90vw, 660px);
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .story-eyebrow {
+    font: 500 11.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(255, 232, 206, 0.72);
+    text-shadow: 0 0 14px rgba(0, 0, 0, 0.95);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .story-line {
+    font: italic 500 clamp(20px, min(4.2vw, 4.4vh), 30px)/1.32 "Cormorant Garamond", "Noto Serif", Georgia, serif;
+    letter-spacing: 0.015em;
+    color: rgba(255, 244, 234, 0.96);
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.96), 0 0 32px rgba(255, 218, 188, 0.34);
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 1.1s ease 0.16s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+  }
+
+  .story-slide.caption-in .story-eyebrow,
+  .story-slide.caption-in .story-line {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Quiet top-center eyebrow at the opening of Act 3 (clears smoothly after ~3.5s) */
+  #act3-eyebrow {
+    position: fixed;
+    left: 50%;
+    top: calc(clamp(20px, 4.2vh, 36px) + env(safe-area-inset-top, 0px));
+    transform: translate(-50%, -4px);
+    z-index: 9;
+    pointer-events: none;
+    white-space: nowrap;
+    font: 500 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255, 236, 214, 0.72);
+    text-shadow: 0 0 16px rgba(0, 0, 0, 0.96), 0 0 26px rgba(255, 216, 186, 0.28);
+    opacity: 0;
+    transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #act3-eyebrow.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* Concise proposal veil (appears ~3.8s after Act 3 mosaic completes) */
   #note-overlay {
     position: fixed;
     inset: 0;
@@ -214,15 +395,15 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: clamp(18px, 4vh, 32px) 22px;
-    overflow-y: auto;
-    background: rgba(0, 0, 0, 0.72);
+    padding: clamp(20px, 4vh, 36px) 22px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.68);
     -webkit-backdrop-filter: blur(2.5px);
     backdrop-filter: blur(2.5px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 1.6s ease, visibility 0ms linear 1.6s;
+    transition: opacity 1.3s ease, background 1.2s ease, -webkit-backdrop-filter 1.2s ease, backdrop-filter 1.2s ease, visibility 0ms linear 1.3s;
     cursor: default;
   }
 
@@ -230,74 +411,211 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transition: opacity 1.6s ease, visibility 0ms linear 0ms;
+    transition: opacity 1.3s ease, background 1.2s ease, -webkit-backdrop-filter 1.2s ease, backdrop-filter 1.2s ease, visibility 0ms linear 0ms;
+  }
+
+  #note-overlay.answered {
+    background: rgba(0, 0, 0, 0.26);
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
   }
 
   #note-overlay.dismissed {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 1.1s ease, visibility 0ms linear 1.1s;
+    transition: opacity 1.15s ease, visibility 0ms linear 1.15s;
   }
 
   .note-wrap {
-    max-width: min(92vw, 760px);
+    position: relative;
+    max-width: min(92vw, 640px);
+    width: 100%;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(12px, 2.4vh, 20px);
+    gap: clamp(12px, 2.2vh, 18px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #note-overlay.answered .note-wrap {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+  }
+
+  .note-eyebrow {
+    font: 500 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255, 232, 206, 0.68);
+    text-shadow: 0 0 14px rgba(0, 0, 0, 0.95);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .note-line {
-    font: 600 clamp(19px, min(3.4vw, 4.8vh), 32px)/1.36 "Cormorant Garamond", "Noto Serif", Georgia, serif;
+    font: 600 clamp(22px, min(4.6vw, 5.2vh), 38px)/1.28 "Cormorant Garamond", "Noto Serif", Georgia, serif;
     letter-spacing: 0.015em;
-    color: rgba(255, 240, 228, 0.94);
-    text-shadow: 0 0 18px rgba(0, 0, 0, 0.9), 0 0 28px rgba(255, 214, 188, 0.34);
+    color: rgba(255, 242, 230, 0.96);
+    text-shadow: 0 0 18px rgba(0, 0, 0, 0.92), 0 0 30px rgba(255, 214, 188, 0.36);
     text-wrap: balance;
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .note-line.emphasis {
     font-style: italic;
     font-weight: 500;
-    font-size: clamp(16.5px, min(2.6vw, 3.7vh), 24px);
-    line-height: 1.56;
-    max-width: min(88vw, 660px);
-    color: rgba(255, 246, 238, 0.96);
-    text-shadow: 0 0 18px rgba(0, 0, 0, 0.95), 0 0 30px rgba(255, 220, 194, 0.50);
-    margin-top: clamp(4px, 1.1vh, 10px);
+    font-size: clamp(20px, min(3.8vw, 4.4vh), 30px);
+    line-height: 1.38;
+    color: rgba(255, 246, 236, 0.98);
+    text-shadow: 0 0 18px rgba(0, 0, 0, 0.96), 0 0 34px rgba(255, 224, 196, 0.56);
+    margin-top: clamp(2px, 0.8vh, 8px);
   }
 
+  .note-eyebrow.shown,
   .note-line.shown {
     opacity: 1;
     transform: translateY(0);
   }
 
-  #note-cue {
-    margin-top: clamp(24px, 4.8vh, 42px);
-    font: 400 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
-    letter-spacing: 0.04em;
-    color: rgba(255, 236, 222, 0.5);
+  #proposal-yes {
+    margin-top: clamp(14px, 2.8vh, 24px);
+    padding: 12px 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 236, 214, 0.68);
+    background: rgba(14, 11, 8, 0.56);
+    color: rgba(255, 246, 236, 0.96);
+    font: italic 600 clamp(17px, 2.6vw, 21px)/1 "Cormorant Garamond", "Noto Serif", Georgia, serif;
+    letter-spacing: 0.06em;
+    cursor: pointer;
     opacity: 0;
-    transition: opacity 1.3s ease;
+    transform: translateY(10px) scale(0.96);
+    pointer-events: none;
+    box-shadow: 0 0 22px rgba(255, 220, 188, 0.16), inset 0 0 14px rgba(255, 226, 198, 0.08);
+    transition: opacity 1.1s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
   }
 
-  #note-cue.shown {
+  #proposal-yes.shown {
     opacity: 1;
-    animation: cue-breathe 3.6s ease-in-out 1.3s infinite;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
   }
 
-  @keyframes cue-breathe {
-    0%, 100% { opacity: 0.42; }
-    50%      { opacity: 0.78; }
+  #proposal-yes.shown:hover,
+  #proposal-yes.shown:focus-visible {
+    outline: none;
+    border-color: rgba(255, 246, 232, 0.95);
+    background: rgba(255, 234, 212, 0.16);
+    box-shadow: 0 0 30px rgba(255, 226, 196, 0.36), inset 0 0 16px rgba(255, 232, 206, 0.14);
+    transform: translateY(-1px) scale(1.03);
+  }
+
+  #proposal-yes.shown:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  #proposal-confirm {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 16;
+    transform: translate(-50%, -44%);
+    width: min(88vw, 520px);
+    text-align: center;
+    pointer-events: none;
+    font: italic 500 clamp(22px, min(4.2vw, 4.8vh), 34px)/1.3 "Cormorant Garamond", "Noto Serif", Georgia, serif;
+    letter-spacing: 0.02em;
+    color: rgba(255, 246, 234, 0.98);
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.95), 0 0 38px rgba(255, 222, 184, 0.62);
+    opacity: 0;
+    transition: opacity 0.95s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #proposal-confirm.shown {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Minimal bottom-center 3 chapter dots (July · Us · Dec), shown after proposal answered */
+  #chapter-dots {
+    position: fixed;
+    left: 50%;
+    bottom: calc(clamp(14px, 2.8vh, 24px) + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 8px);
+    z-index: 19;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 12px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0ms linear 0.9s;
+  }
+
+  #chapter-dots.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0ms linear 0ms;
+  }
+
+  .chapter-dot {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .chapter-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 236, 214, 0.56);
+    background: transparent;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .chapter-dot:hover::before,
+  .chapter-dot:focus-visible::before {
+    border-color: rgba(255, 246, 234, 0.95);
+    transform: scale(1.22);
+  }
+
+  .chapter-dot:focus-visible {
+    outline: none;
+  }
+
+  .chapter-dot.active::before {
+    background: rgba(255, 240, 222, 0.94);
+    border-color: rgba(255, 246, 234, 0.96);
+    box-shadow: 0 0 10px rgba(255, 224, 188, 0.72);
+    transform: scale(1.18);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #entry-heart, #rotate-icon, #cache-canvas.breathing, #finale-whisper.visible, #note-cue.shown { animation: none; }
-    .note-line { transition: opacity 0.4s ease; transform: none; }
+    #entry-heart, #rotate-icon, #cache-canvas.breathing, #finale-whisper.visible { animation: none; }
+    .story-img { transform: none; transition: none; }
+    .story-slide, .story-eyebrow, .story-line, .note-eyebrow, .note-line, #proposal-yes, #proposal-confirm, #chapter-dots, #act3-eyebrow {
+      transition: opacity 0.4s ease;
+      transform: none;
+    }
+    #chapter-dots { transform: translate(-50%, 0); }
+    #proposal-confirm { transform: translate(-50%, -50%); }
+    #act3-eyebrow { transform: translate(-50%, 0); }
   }
 </style>
 </head>
@@ -305,21 +623,54 @@
 <canvas id="cache-canvas"></canvas>
 <canvas id="overlay-canvas"></canvas>
 <div id="finale-whisper" aria-hidden="true">I love you</div>
+<div id="act3-eyebrow" aria-hidden="true">DEC 2026 &middot; STILL YOU</div>
 <div id="lang-label" role="tooltip" aria-hidden="true"></div>
-<div id="note-overlay" aria-hidden="true">
-  <div class="note-wrap">
-    <p class="note-line" id="note-line-1">Every word here is just me missing you.</p>
-    <p class="note-line" id="note-line-2">I'm not asking to fix everything overnight &mdash; just a chance to listen.</p>
-    <p class="note-line emphasis" id="note-line-3">You&rsquo;ve always been the quiet warmth in my days and the laugh that makes the world feel lighter. No matter how much time passes, I&rsquo;m deeply grateful for every memory we&rsquo;ve shared. I hope life keeps giving you peace, soft mornings, and endless reasons to smile &mdash; always.</p>
-    <p id="note-cue">Tap anywhere to stay with your portrait</p>
+<div id="story-stage" aria-hidden="true">
+  <canvas id="story-dust"></canvas>
+  <div class="story-slide" id="story-slide-1">
+    <img class="story-img" id="story-img-1" alt="" decoding="async">
+    <div class="story-scrim"></div>
+    <div class="story-caption">
+      <p class="story-eyebrow">JULY 2026</p>
+      <p class="story-line">The distance began.</p>
+    </div>
+  </div>
+  <div class="story-slide" id="story-slide-2">
+    <img class="story-img" id="story-img-2" alt="" decoding="async">
+    <div class="story-scrim"></div>
+    <svg id="distance-arc" viewBox="0 0 360 76" fill="none" aria-hidden="true">
+      <path id="arc-path" d="M 28 58 Q 180 4 332 58" pathLength="1" stroke="rgba(255,236,214,0.44)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"></path>
+      <circle id="arc-dot-l-glow" cx="28" cy="58" r="9" fill="rgba(255,228,194,0.22)"></circle>
+      <circle id="arc-dot-l" cx="28" cy="58" r="2.8" fill="rgba(255,244,232,0.96)"></circle>
+      <circle id="arc-dot-r-glow" cx="332" cy="58" r="9" fill="rgba(255,228,194,0.22)"></circle>
+      <circle id="arc-dot-r" cx="332" cy="58" r="2.8" fill="rgba(255,244,232,0.96)"></circle>
+    </svg>
+    <div class="story-caption">
+      <p class="story-eyebrow">JULY &mdash; DEC 2026</p>
+      <p class="story-line">Every fight, every late night &mdash; we still stayed.</p>
+    </div>
   </div>
 </div>
+<div id="note-overlay" aria-hidden="true">
+  <div class="note-wrap">
+    <p class="note-eyebrow" id="note-eyebrow">JULY &mdash; DEC 2026</p>
+    <p class="note-line" id="note-line-1">Every fight, every mile &mdash; still you.</p>
+    <p class="note-line emphasis" id="note-line-2">Still us, always?</p>
+    <button type="button" id="proposal-yes">Always &#9829;</button>
+  </div>
+</div>
+<p id="proposal-confirm" aria-hidden="true">Forever sounds good to me.</p>
+<nav id="chapter-dots" aria-label="Story chapters">
+  <button type="button" class="chapter-dot" data-chapter="1" aria-label="July" title="July"></button>
+  <button type="button" class="chapter-dot" data-chapter="2" aria-label="Us" title="Us"></button>
+  <button type="button" class="chapter-dot active" data-chapter="3" aria-label="Dec" title="Dec"></button>
+</nav>
 <div id="entry-gate" class="hidden" aria-hidden="true"><span id="entry-heart">♥</span></div>
 <div id="rotate-gate" aria-hidden="true"><div id="rotate-icon"></div><span>Rotate your phone</span></div>
 <audio id="bg-audio" preload="none"></audio>
 
 <!-- Photo & audio payloads (zero CORS issues over file:// or static hosts) -->
-<script src="photo.js"></script>
+<script src="photos.js"></script>
 <script src="music.js"></script>
 <script>
 (() => {
@@ -865,20 +1216,37 @@
   // =========================================================================
   // DOM & STATE
   // =========================================================================
-  const cacheCanvas   = document.getElementById("cache-canvas");
-  const overlayCanvas = document.getElementById("overlay-canvas");
-  const langLabel     = document.getElementById("lang-label");
-  const finaleWhisper = document.getElementById("finale-whisper");
-  const noteOverlay   = document.getElementById("note-overlay");
-  const noteLine1     = document.getElementById("note-line-1");
-  const noteLine2     = document.getElementById("note-line-2");
-  const noteLine3     = document.getElementById("note-line-3");
-  const noteCue       = document.getElementById("note-cue");
-  const entryGate     = document.getElementById("entry-gate");
-  const rotateGate    = document.getElementById("rotate-gate");
-  const bgAudio       = document.getElementById("bg-audio");
-  const cacheCtx      = cacheCanvas.getContext("2d", { alpha: false });
-  const overlayCtx    = overlayCanvas.getContext("2d");
+  const cacheCanvas     = document.getElementById("cache-canvas");
+  const overlayCanvas   = document.getElementById("overlay-canvas");
+  const langLabel       = document.getElementById("lang-label");
+  const finaleWhisper   = document.getElementById("finale-whisper");
+  const act3Eyebrow     = document.getElementById("act3-eyebrow");
+  const storyStage      = document.getElementById("story-stage");
+  const storyDust       = document.getElementById("story-dust");
+  const storySlide1     = document.getElementById("story-slide-1");
+  const storySlide2     = document.getElementById("story-slide-2");
+  const storyImg1       = document.getElementById("story-img-1");
+  const storyImg2       = document.getElementById("story-img-2");
+  const distanceArc     = document.getElementById("distance-arc");
+  const arcPath         = document.getElementById("arc-path");
+  const arcDotL         = document.getElementById("arc-dot-l");
+  const arcDotLGlow     = document.getElementById("arc-dot-l-glow");
+  const arcDotR         = document.getElementById("arc-dot-r");
+  const arcDotRGlow     = document.getElementById("arc-dot-r-glow");
+  const noteOverlay     = document.getElementById("note-overlay");
+  const noteEyebrow     = document.getElementById("note-eyebrow");
+  const noteLine1       = document.getElementById("note-line-1");
+  const noteLine2       = document.getElementById("note-line-2");
+  const proposalYes     = document.getElementById("proposal-yes");
+  const proposalConfirm = document.getElementById("proposal-confirm");
+  const chapterDotsWrap = document.getElementById("chapter-dots");
+  const chapterDotBtns  = chapterDotsWrap ? Array.from(chapterDotsWrap.querySelectorAll(".chapter-dot")) : [];
+  const entryGate       = document.getElementById("entry-gate");
+  const rotateGate      = document.getElementById("rotate-gate");
+  const bgAudio         = document.getElementById("bg-audio");
+  const cacheCtx        = cacheCanvas.getContext("2d", { alpha: false });
+  const overlayCtx      = overlayCanvas.getContext("2d");
+  const storyDustCtx    = storyDust ? storyDust.getContext("2d") : null;
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -910,7 +1278,21 @@
   let noteStep = 0;
   let noteOpen = false;
   let noteDismissed = false;
-  let noteCanDismiss = false;
+  let proposalAnswered = false;
+  let proposalConfirmTimer = null;
+  let proposalDismissTimer = null;
+  let bloomParticles = [];
+  let galleryOpen = false;
+  let storyPhase = 0;              // 0 = idle/act3, 1 = act1 playing, 2 = act2 playing
+  let storyInGallery = false;      // True when revisiting Act 1 or Act 2 via chapter dots
+  let storyTimer = null;
+  let storyHandoffTimer = null;
+  let storyDustRafId = null;
+  let storyDustParticles = [];
+  let storyDustLastTs = 0;
+  let act2ArcStartTs = 0;
+  let act3EyebrowTimer = null;
+  let act3EyebrowHideTimer = null;
 
   let sourceImage = null;          // Loaded HTMLImageElement or fallback Canvas
   let validLanguages = [];         // Languages passing missing-glyph check
@@ -1136,7 +1518,18 @@
   }
 
   function loadPhotoSource() {
-    const uri = typeof window.PHOTO_DATA_URI === "string" ? window.PHOTO_DATA_URI.trim() : "";
+    const acts = window.ACT_PHOTOS && typeof window.ACT_PHOTOS === "object" ? window.ACT_PHOTOS : null;
+    if (acts) {
+      if (storyImg1 && typeof acts.act1 === "string" && acts.act1.trim()) {
+        storyImg1.src = acts.act1.trim();
+      }
+      if (storyImg2 && typeof acts.act2 === "string" && acts.act2.trim()) {
+        storyImg2.src = acts.act2.trim();
+      }
+    }
+    const uri = (acts && typeof acts.act3 === "string" && acts.act3.trim())
+      ? acts.act3.trim()
+      : (typeof window.PHOTO_DATA_URI === "string" ? window.PHOTO_DATA_URI.trim() : "");
     if (!uri) {
       return Promise.resolve(createFallbackHeart());
     }
@@ -2079,14 +2472,14 @@
       heroHindiPhrase.duration = 2.25 * scaleTime;
     }
 
-    // Feature-first organic bloom: eyes & smile emerge first, then cheeks, curls & shoulders
+    // Feature-first organic bloom: eyes & smile emerge first on act3_brown_cutout.jpg (675x1200)
     const rest = phrases.filter((p) => !heroSet.has(p));
-    const eyeLX = picRect.x + picRect.w * 0.58;
-    const eyeLY = picRect.y + picRect.h * 0.31;
-    const eyeRX = picRect.x + picRect.w * 0.72;
-    const eyeRY = picRect.y + picRect.h * 0.36;
-    const lipX  = picRect.x + picRect.w * 0.62;
-    const lipY  = picRect.y + picRect.h * 0.66;
+    const eyeLX = picRect.x + picRect.w * 0.41;
+    const eyeLY = picRect.y + picRect.h * 0.20;
+    const eyeRX = picRect.x + picRect.w * 0.70;
+    const eyeRY = picRect.y + picRect.h * 0.23;
+    const lipX  = picRect.x + picRect.w * 0.52;
+    const lipY  = picRect.y + picRect.h * 0.39;
     const normD = Math.max(1, Math.min(picRect.w, picRect.h));
 
     for (let i = 0; i < rest.length; i++) {
@@ -2189,15 +2582,16 @@
     }
     activeStartIdx = animQueue.length;
     assemblyDone = true;
+    positionFinaleWhisper();
     startAmbientSparkles(false);
   }
 
   // Whisper-soft living finish: 2–3 random bright phrases gently twinkle on #000
   function positionFinaleWhisper() {
     if (!finaleWhisper || !picRect.w || !picRect.h) return;
-    // Gently nestled in the dark shadow just right of her gold collar, beneath her smile
-    const wx = picRect.x + picRect.w * 0.665;
-    const wy = Math.min(viewH - 22, picRect.y + picRect.h * 0.885);
+    // Centered cleanly near the bottom of act3_brown_cutout.jpg, clear of chapter dots
+    const wx = picRect.x + picRect.w * 0.50;
+    const wy = Math.min(viewH - 58, picRect.y + picRect.h * 0.88);
     finaleWhisper.style.left = `${Math.round(wx)}px`;
     finaleWhisper.style.top = `${Math.round(wy)}px`;
   }
@@ -2231,12 +2625,12 @@
       sweepCtx = sweepCanvas.getContext("2d");
     }
 
-    const eyeLX = picRect.x + picRect.w * 0.58;
-    const eyeLY = picRect.y + picRect.h * 0.31;
-    const eyeRX = picRect.x + picRect.w * 0.72;
-    const eyeRY = picRect.y + picRect.h * 0.36;
-    const lipX  = picRect.x + picRect.w * 0.62;
-    const lipY  = picRect.y + picRect.h * 0.66;
+    const eyeLX = picRect.x + picRect.w * 0.41;
+    const eyeLY = picRect.y + picRect.h * 0.20;
+    const eyeRX = picRect.x + picRect.w * 0.70;
+    const eyeRY = picRect.y + picRect.h * 0.23;
+    const lipX  = picRect.x + picRect.w * 0.52;
+    const lipY  = picRect.y + picRect.h * 0.39;
 
     function pickBrightPhrase() {
       for (let t = 0; t < 16; t++) {
@@ -2264,33 +2658,32 @@
         if (finaleWhisper) finaleWhisper.classList.add("visible");
       }
 
-      // Reveal the sincere closing note veil ~4.2s after portrait completes
-      if (!noteDismissed && finaleElapsed >= 4.2) {
+      // Reveal the concise proposal veil ~3.8s after Act 3 mosaic completes
+      if (!noteDismissed && !proposalAnswered && finaleElapsed >= 3.8) {
         if (noteStep < 1) {
           noteStep = 1;
           noteOpen = true;
           hideHoverImmediate();
-          if (noteOverlay) noteOverlay.classList.add("visible");
+          if (noteOverlay) {
+            noteOverlay.classList.add("visible");
+            noteOverlay.setAttribute("aria-hidden", "false");
+          }
         }
-        if (noteStep < 2 && finaleElapsed >= 4.9) {
+        if (noteStep < 2 && finaleElapsed >= 4.2) {
           noteStep = 2;
+          if (noteEyebrow) noteEyebrow.classList.add("shown");
+        }
+        if (noteStep < 3 && finaleElapsed >= 4.9) {
+          noteStep = 3;
           if (noteLine1) noteLine1.classList.add("shown");
         }
-        if (noteStep < 3 && finaleElapsed >= 6.6) {
-          noteStep = 3;
+        if (noteStep < 4 && finaleElapsed >= 6.1) {
+          noteStep = 4;
           if (noteLine2) noteLine2.classList.add("shown");
         }
-        if (noteStep < 4 && finaleElapsed >= 8.6) {
-          noteStep = 4;
-          if (noteLine3) noteLine3.classList.add("shown");
-        }
-        if (noteStep < 5 && finaleElapsed >= 9.6) {
+        if (noteStep < 5 && finaleElapsed >= 7.1) {
           noteStep = 5;
-          noteCanDismiss = true;
-        }
-        if (noteStep < 6 && finaleElapsed >= 11.2) {
-          noteStep = 6;
-          if (noteCue) noteCue.classList.add("shown");
+          if (proposalYes) proposalYes.classList.add("shown");
         }
       }
 
@@ -2350,7 +2743,7 @@
           drawHoverGlow(hoveredPhrase);
         }
       } else {
-        // Clear previous sparkle spots cleanly (never touch hovered phrase!)
+        // Clear previous sparkle & bloom spots cleanly (never touch hovered phrase!)
         for (let i = 0; i < ambientSparkles.length; i++) {
           const sp = ambientSparkles[i];
           const r = Math.ceil(sp.r + 3);
@@ -2360,6 +2753,16 @@
             continue;
           }
           overlayCtx.clearRect(sp.x - r, sp.y - r, r * 2, r * 2);
+        }
+        for (let i = 0; i < bloomParticles.length; i++) {
+          const bp = bloomParticles[i];
+          const r = Math.ceil(bp.r + 3);
+          if (hoverDirtyRect &&
+              bp.x + r >= hoverDirtyRect.x && bp.x - r <= hoverDirtyRect.x + hoverDirtyRect.w &&
+              bp.y + r >= hoverDirtyRect.y && bp.y - r <= hoverDirtyRect.y + hoverDirtyRect.h) {
+            continue;
+          }
+          overlayCtx.clearRect(bp.x - r, bp.y - r, r * 2, r * 2);
         }
         // One-time cleanup right as the sweep phase hands off to gentle twinkles
         if (finaleElapsed - dt < 3.5) {
@@ -2401,6 +2804,36 @@
           overlayCtx.drawImage(sparkSprite, sp.x - sp.r, sp.y - sp.r, sp.r * 2, sp.r * 2);
         }
       }
+
+      // Golden stardust bloom celebrating "Always"
+      if (bloomParticles.length > 0 && sparkSprite) {
+        for (let i = bloomParticles.length - 1; i >= 0; i--) {
+          const bp = bloomParticles[i];
+          bp.age += dt;
+          if (bp.age >= bp.dur) {
+            const rr = Math.ceil(bp.r + 3);
+            if (!hoverDirtyRect ||
+                bp.x + rr < hoverDirtyRect.x || bp.x - rr > hoverDirtyRect.x + hoverDirtyRect.w ||
+                bp.y + rr < hoverDirtyRect.y || bp.y - rr > hoverDirtyRect.y + hoverDirtyRect.h) {
+              overlayCtx.clearRect(bp.x - rr, bp.y - rr, rr * 2, rr * 2);
+            }
+            bloomParticles.splice(i, 1);
+            continue;
+          }
+          bp.x += (bp.vx + Math.sin(bp.age * 2.1 + bp.phase) * 9) * dt;
+          bp.y += bp.vy * dt;
+          bp.vy *= 0.992;
+          if (hoverDirtyRect &&
+              bp.x + bp.r >= hoverDirtyRect.x && bp.x - bp.r <= hoverDirtyRect.x + hoverDirtyRect.w &&
+              bp.y + bp.r >= hoverDirtyRect.y && bp.y - bp.r <= hoverDirtyRect.y + hoverDirtyRect.h) {
+            continue;
+          }
+          const pr = bp.age / bp.dur;
+          const fade = Math.sin(Math.pow(pr, 0.55) * Math.PI);
+          overlayCtx.globalAlpha = fade * bp.peakAlpha;
+          overlayCtx.drawImage(sparkSprite, bp.x - bp.r, bp.y - bp.r, bp.r * 2, bp.r * 2);
+        }
+      }
       overlayCtx.globalAlpha = 1;
       overlayCtx.globalCompositeOperation = "source-over";
 
@@ -2410,33 +2843,359 @@
     sparkleRafId = requestAnimationFrame(sparkleTick);
   }
 
+  function spawnProposalBloom() {
+    bloomParticles = [];
+    if (reducedMotionQuery.matches) return;
+    const cx = viewW * 0.5;
+    const cy = viewH * 0.56;
+    const count = 78;
+    for (let i = 0; i < count; i++) {
+      const spreadX = (Math.random() - 0.5) * Math.min(viewW * 0.72, 540);
+      const spreadY = (Math.random() - 0.5) * Math.min(viewH * 0.42, 260);
+      const upward = 34 + Math.random() * 78;
+      bloomParticles.push({
+        x: cx + spreadX * (0.28 + Math.random() * 0.72),
+        y: cy + spreadY,
+        vx: (Math.random() - 0.5) * 34 + spreadX * 0.06,
+        vy: -upward,
+        r: 7 + Math.random() * 19,
+        age: Math.random() * 0.18,
+        dur: 2.3 + Math.random() * 1.9,
+        phase: Math.random() * Math.PI * 2,
+        peakAlpha: 0.28 + Math.random() * 0.46
+      });
+    }
+  }
+
+  function setActiveChapterDot(ch) {
+    for (let i = 0; i < chapterDotBtns.length; i++) {
+      const btn = chapterDotBtns[i];
+      const active = Number(btn.dataset.chapter) === ch;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+  }
+
+  function showChapterDots() {
+    if (!chapterDotsWrap) return;
+    setActiveChapterDot(galleryOpen ? (storyPhase || 1) : 3);
+    chapterDotsWrap.classList.add("visible");
+  }
+
   function resetNoteState() {
+    clearTimeout(proposalConfirmTimer);
+    clearTimeout(proposalDismissTimer);
     noteStep = 0;
     noteOpen = false;
     noteDismissed = false;
-    noteCanDismiss = false;
+    proposalAnswered = false;
+    bloomParticles = [];
     if (noteOverlay) {
-      noteOverlay.classList.remove("visible", "dismissed");
+      noteOverlay.classList.remove("visible", "dismissed", "answered");
+      noteOverlay.setAttribute("aria-hidden", "true");
     }
+    if (noteEyebrow) noteEyebrow.classList.remove("shown");
     if (noteLine1) noteLine1.classList.remove("shown");
     if (noteLine2) noteLine2.classList.remove("shown");
-    if (noteLine3) noteLine3.classList.remove("shown");
-    if (noteCue) noteCue.classList.remove("shown");
+    if (proposalYes) proposalYes.classList.remove("shown");
+    if (proposalConfirm) proposalConfirm.classList.remove("shown");
   }
 
-  function dismissClosingNote() {
-    if (!noteOpen || !noteCanDismiss || noteDismissed) return;
-    noteDismissed = true;
-    noteOpen = false;
+  function handleProposalYes(e) {
+    if (e) e.stopPropagation();
+    if (!noteOpen || proposalAnswered || noteDismissed) return;
+    proposalAnswered = true;
+    spawnProposalBloom();
     if (noteOverlay) {
-      noteOverlay.classList.remove("visible");
-      noteOverlay.classList.add("dismissed");
+      noteOverlay.classList.add("answered");
+    }
+    if (proposalConfirm) {
+      proposalConfirm.classList.add("shown");
+    }
+    clearTimeout(proposalConfirmTimer);
+    clearTimeout(proposalDismissTimer);
+    proposalConfirmTimer = setTimeout(() => {
+      if (proposalConfirm) proposalConfirm.classList.remove("shown");
+    }, 2400);
+    proposalDismissTimer = setTimeout(() => {
+      noteDismissed = true;
+      noteOpen = false;
+      if (noteOverlay) {
+        noteOverlay.classList.remove("visible");
+        noteOverlay.classList.add("dismissed");
+        noteOverlay.setAttribute("aria-hidden", "true");
+      }
+      showChapterDots();
+    }, 2750);
+  }
+
+  if (proposalYes) {
+    proposalYes.addEventListener("click", handleProposalYes);
+  }
+
+  // =========================================================================
+  // 3-ACT STORY CONTROLLER (Act 1 -> Act 2 -> Act 3 + chapter dot replay)
+  // =========================================================================
+  function resizeStoryDustCanvas() {
+    if (!storyDust) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const ddpr = Math.min(window.devicePixelRatio || 1, 2);
+    storyDust.width = Math.max(1, Math.round(w * ddpr));
+    storyDust.height = Math.max(1, Math.round(h * ddpr));
+    if (storyDustCtx) {
+      storyDustCtx.setTransform(ddpr, 0, 0, ddpr, 0, 0);
     }
   }
 
-  if (noteOverlay) {
-    noteOverlay.addEventListener("pointerdown", dismissClosingNote);
-    noteOverlay.addEventListener("click", dismissClosingNote);
+  function initStoryDust() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const count = Math.min(54, Math.max(28, Math.round((w * h) / 24000)));
+    storyDustParticles = [];
+    for (let i = 0; i < count; i++) {
+      storyDustParticles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.7 + Math.random() * 1.9,
+        vy: -(4 + Math.random() * 11),
+        vx: (Math.random() - 0.5) * 4,
+        alpha: 0.12 + Math.random() * 0.34,
+        phase: Math.random() * Math.PI * 2,
+        twinkle: 0.9 + Math.random() * 1.6
+      });
+    }
+  }
+
+  function updateDistanceArc(progress) {
+    if (!arcPath || !arcDotL || !arcDotR || !arcDotLGlow || !arcDotRGlow) return;
+    const p = clamp(progress, 0, 1);
+    const ease = 1 - Math.pow(1 - p, 2.4);
+    arcPath.style.strokeDashoffset = (1 - ease).toFixed(4);
+    const travel = 0.0 + 0.34 * ease; // Two dots drift gracefully closer along the arc
+    function qPoint(t) {
+      const u = 1 - t;
+      return {
+        x: u * u * 28 + 2 * u * t * 180 + t * t * 332,
+        y: u * u * 58 + 2 * u * t * 4   + t * t * 58
+      };
+    }
+    const pL = qPoint(travel);
+    const pR = qPoint(1 - travel);
+    arcDotL.setAttribute("cx", pL.x.toFixed(1));
+    arcDotL.setAttribute("cy", pL.y.toFixed(1));
+    arcDotLGlow.setAttribute("cx", pL.x.toFixed(1));
+    arcDotLGlow.setAttribute("cy", pL.y.toFixed(1));
+    arcDotR.setAttribute("cx", pR.x.toFixed(1));
+    arcDotR.setAttribute("cy", pR.y.toFixed(1));
+    arcDotRGlow.setAttribute("cx", pR.x.toFixed(1));
+    arcDotRGlow.setAttribute("cy", pR.y.toFixed(1));
+  }
+
+  function stopStoryDustLoop() {
+    if (storyDustRafId !== null) {
+      cancelAnimationFrame(storyDustRafId);
+      storyDustRafId = null;
+    }
+  }
+
+  function startStoryDustLoop() {
+    if (storyDustRafId !== null || !storyDustCtx) return;
+    resizeStoryDustCanvas();
+    if (storyDustParticles.length === 0) initStoryDust();
+    storyDustLastTs = 0;
+
+    function dustTick(ts) {
+      if (!storyStage || !storyStage.classList.contains("active")) {
+        storyDustRafId = null;
+        return;
+      }
+      const dt = storyDustLastTs ? Math.min(0.08, Math.max(0, (ts - storyDustLastTs) / 1000)) : 0.016;
+      storyDustLastTs = ts;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      storyDustCtx.clearRect(0, 0, w, h);
+
+      if (!reducedMotionQuery.matches) {
+        const tSec = ts * 0.001;
+        for (let i = 0; i < storyDustParticles.length; i++) {
+          const d = storyDustParticles[i];
+          d.x += (d.vx + Math.sin(tSec * 0.65 + d.phase) * 3.5) * dt;
+          d.y += d.vy * dt;
+          if (d.y < -8) {
+            d.y = h + 6;
+            d.x = Math.random() * w;
+          }
+          if (d.x < -8) d.x = w + 6;
+          if (d.x > w + 8) d.x = -6;
+          const a = d.alpha * (0.62 + 0.38 * Math.sin(tSec * d.twinkle + d.phase));
+          storyDustCtx.beginPath();
+          storyDustCtx.fillStyle = `rgba(255, 236, 210, ${a.toFixed(3)})`;
+          storyDustCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          storyDustCtx.fill();
+        }
+      }
+
+      if (storyPhase === 2) {
+        const arcDur = reducedMotionQuery.matches ? 0.6 : 3.2;
+        const arcProgress = act2ArcStartTs ? (ts - act2ArcStartTs) / (arcDur * 1000) : 0;
+        updateDistanceArc(arcProgress);
+      }
+
+      storyDustRafId = requestAnimationFrame(dustTick);
+    }
+
+    storyDustRafId = requestAnimationFrame(dustTick);
+  }
+
+  function showActSlide(num, inGallery) {
+    clearTimeout(storyTimer);
+    clearTimeout(storyHandoffTimer);
+    storyPhase = num;
+    storyInGallery = !!inGallery;
+    galleryOpen = !!inGallery;
+    if (inGallery) {
+      hideHoverImmediate();
+    }
+    setActiveChapterDot(num);
+    if (storyStage) {
+      storyStage.classList.add("active");
+      storyStage.setAttribute("aria-hidden", "false");
+    }
+    startStoryDustLoop();
+
+    const activeSlide = num === 1 ? storySlide1 : storySlide2;
+    const otherSlide  = num === 1 ? storySlide2 : storySlide1;
+
+    if (otherSlide) {
+      otherSlide.classList.remove("shown", "caption-in", "ken-burns");
+    }
+    if (distanceArc) {
+      distanceArc.classList.toggle("shown", num === 2);
+    }
+    if (num === 2) {
+      act2ArcStartTs = performance.now() + 260;
+      updateDistanceArc(reducedMotionQuery.matches ? 1 : 0);
+    }
+    if (activeSlide) {
+      activeSlide.classList.remove("ken-burns", "caption-in");
+      void activeSlide.offsetWidth;
+      activeSlide.classList.add("shown");
+      requestAnimationFrame(() => {
+        if (storyPhase === num) {
+          activeSlide.classList.add("ken-burns", "caption-in");
+        }
+      });
+    }
+
+    if (!inGallery) {
+      const reduced = reducedMotionQuery.matches;
+      const dur = num === 1 ? (reduced ? 1500 : 4000) : (reduced ? 1600 : 4400);
+      storyTimer = setTimeout(() => {
+        if (storyPhase === 1 && !storyInGallery) {
+          showActSlide(2, false);
+        } else if (storyPhase === 2 && !storyInGallery) {
+          transitionToAct3(false);
+        }
+      }, dur);
+    }
+  }
+
+  function hideStoryStage() {
+    clearTimeout(storyTimer);
+    clearTimeout(storyHandoffTimer);
+    storyPhase = 0;
+    storyInGallery = false;
+    galleryOpen = false;
+    if (storySlide1) storySlide1.classList.remove("shown", "caption-in", "ken-burns");
+    if (storySlide2) storySlide2.classList.remove("shown", "caption-in", "ken-burns");
+    if (distanceArc) distanceArc.classList.remove("shown");
+    if (storyStage) {
+      storyStage.classList.remove("active");
+      storyStage.setAttribute("aria-hidden", "true");
+    }
+    setActiveChapterDot(3);
+  }
+
+  function showAct3EyebrowBrief() {
+    clearTimeout(act3EyebrowTimer);
+    clearTimeout(act3EyebrowHideTimer);
+    if (!act3Eyebrow) return;
+    act3Eyebrow.classList.remove("visible");
+    act3EyebrowTimer = setTimeout(() => {
+      act3Eyebrow.classList.add("visible");
+    }, 350);
+    act3EyebrowHideTimer = setTimeout(() => {
+      act3Eyebrow.classList.remove("visible");
+    }, 3900);
+  }
+
+  function transitionToAct3(fromSkip) {
+    clearTimeout(storyTimer);
+    clearTimeout(storyHandoffTimer);
+    storyPhase = 0;
+    storyInGallery = false;
+    galleryOpen = false;
+    if (storySlide1) storySlide1.classList.remove("shown", "caption-in");
+    if (storySlide2) storySlide2.classList.remove("shown", "caption-in");
+    if (distanceArc) distanceArc.classList.remove("shown");
+    if (storyStage) {
+      storyStage.classList.remove("active");
+      storyStage.setAttribute("aria-hidden", "true");
+    }
+    const breathMs = reducedMotionQuery.matches ? 250 : (fromSkip ? 480 : 680);
+    storyHandoffTimer = setTimeout(() => {
+      stopStoryDustLoop();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      lastViewportW = w;
+      lastViewportH = h;
+      if (!finalCanvas || viewW !== w || viewH !== h) {
+        buildScene();
+      }
+      // Guarantee frame 0 starts cleanly right as full-bandwidth stereo audio begins
+      setActiveChapterDot(3);
+      showAct3EyebrowBrief();
+      startAudioAtCue();
+      startAnimation();
+    }, breathMs);
+  }
+
+  function startThreeActStory() {
+    clearTimeout(act3EyebrowTimer);
+    clearTimeout(act3EyebrowHideTimer);
+    if (act3Eyebrow) act3Eyebrow.classList.remove("visible");
+    if (chapterDotsWrap) chapterDotsWrap.classList.remove("visible");
+    showActSlide(1, false);
+  }
+
+  if (storyStage) {
+    storyStage.addEventListener("click", (e) => {
+      if (e.target && e.target.closest && e.target.closest("#chapter-dots")) return;
+      if (storyInGallery) {
+        hideStoryStage();
+        setTimeout(stopStoryDustLoop, 760);
+        return;
+      }
+      if (storyPhase === 1) {
+        showActSlide(2, false);
+      } else if (storyPhase === 2) {
+        transitionToAct3(true);
+      }
+    });
+  }
+
+  for (let i = 0; i < chapterDotBtns.length; i++) {
+    chapterDotBtns[i].addEventListener("click", (e) => {
+      e.stopPropagation();
+      const ch = Number(e.currentTarget.dataset.chapter);
+      if (ch === 1 || ch === 2) {
+        showActSlide(ch, true);
+      } else {
+        hideStoryStage();
+        setTimeout(stopStoryDustLoop, 760);
+      }
+    });
   }
 
   function startAnimation() {
@@ -2803,7 +3562,7 @@
   }
 
   overlayCanvas.addEventListener("pointermove", (e) => {
-    if (!assemblyDone || noteOpen || e.pointerType === "touch") return;
+    if (!assemblyDone || noteOpen || galleryOpen || e.pointerType === "touch") return;
     setHoveredPhrase(hitTest(e.clientX, e.clientY));
   });
 
@@ -2814,7 +3573,7 @@
   });
 
   overlayCanvas.addEventListener("pointerdown", (e) => {
-    if (!assemblyDone || noteOpen || e.pointerType !== "touch") return;
+    if (!assemblyDone || noteOpen || galleryOpen || e.pointerType !== "touch") return;
     const hit = hitTest(e.clientX, e.clientY);
     setHoveredPhrase(hit);
   });
@@ -2825,28 +3584,20 @@
   }, { passive: false });
 
   // =========================================================================
-  // MOBILE ROTATE GATE, ENTRY TAP & RESIZE HANDLING
+  // ENTRY TAP & RESIZE HANDLING (works cleanly in portrait AND landscape)
   // =========================================================================
   function isTouchPortrait() {
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    const touchCapable = coarse || (navigator.maxTouchPoints > 0 && Math.min(window.innerWidth, window.innerHeight) < 900);
-    return touchCapable && window.innerHeight > window.innerWidth;
+    return false;
   }
 
   function updatePreStartGates() {
+    rotateGate.classList.remove("active");
     if (started) {
-      rotateGate.classList.remove("active");
       entryGate.classList.add("hidden");
       return;
     }
-    if (isTouchPortrait()) {
-      rotateGate.classList.add("active");
-      entryGate.classList.add("hidden");
-    } else {
-      rotateGate.classList.remove("active");
-      if (assetsReady) {
-        entryGate.classList.remove("hidden");
-      }
+    if (assetsReady) {
+      entryGate.classList.remove("hidden");
     }
   }
 
@@ -3034,9 +3785,6 @@
       const onFullChange = () => {
         sawResizeOrFull = true;
         stableFrames = 0;
-        if (document.fullscreenElement && screen.orientation && typeof screen.orientation.lock === "function") {
-          screen.orientation.lock("landscape").catch(() => {});
-        }
       };
 
       document.addEventListener("fullscreenchange", onFullChange);
@@ -3050,9 +3798,6 @@
         if (res && typeof res.then === "function") {
           res.then(() => {
             sawResizeOrFull = true;
-            if (screen.orientation && typeof screen.orientation.lock === "function") {
-              screen.orientation.lock("landscape").catch(() => {});
-            }
           }).catch(() => {
             // Browser refused/unsupported (e.g. iPhone Safari) -> start promptly
             done();
@@ -3082,7 +3827,7 @@
   }
 
   function beginExperience() {
-    if (started || enteringFullscreen || !assetsReady || isTouchPortrait()) return;
+    if (started || enteringFullscreen || !assetsReady) return;
     enteringFullscreen = true;
     started = true;
     entryGate.classList.add("hidden");
@@ -3102,9 +3847,8 @@
       if (!finalCanvas || viewW !== w || viewH !== h) {
         buildScene();
       }
-      // Guarantee frame 0 starts cleanly AFTER fullscreen settled so English "I love you" plays in full
-      startAudioAtCue();
-      startAnimation();
+      // Acts 1 & 2 play in quiet cinematic silence; Act 3 starts full-bandwidth stereo music
+      startThreeActStory();
     });
   }
 
@@ -3113,6 +3857,10 @@
 
   function handleResize() {
     updatePreStartGates();
+    if (storyStage && storyStage.classList.contains("active")) {
+      resizeStoryDustCanvas();
+      initStoryDust();
+    }
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       updatePreStartGates();
@@ -3122,6 +3870,11 @@
       if (w === lastViewportW && Math.abs(h - lastViewportH) < 2) return;
       lastViewportW = w;
       lastViewportH = h;
+      if (storyPhase > 0 && !assemblyDone) {
+        // Still inside Act 1 or Act 2: rebuild Act 3 scene silently behind the stage
+        buildScene();
+        return;
+      }
       const wasDone = assemblyDone;
       const keepElapsed = elapsed;
       buildScene();
